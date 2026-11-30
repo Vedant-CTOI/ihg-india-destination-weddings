@@ -106,13 +106,13 @@ export const HotelSelectorModal: React.FC<HotelSelectorModalProps> = ({
         <div>
           <div className="hsm-eyebrow flex items-center space-x-2 text-[10px] uppercase tracking-widest text-neutral-500 font-semibold mb-1">
             <span aria-hidden="true" className="hsm-rule w-3.5 h-3.5 inline-block border border-current"></span>
-            <span>Sanctuary Portfolio Selector</span>
+            <span>Property Portfolio Selector</span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-normal text-black">
             Choose Hotels &amp; Palaces
           </h2>
           <p className="text-xs text-neutral-500 font-light mt-0.5">
-            Select one or multiple sanctuaries to associate with this discovery inquiry.
+            Select one or multiple properties to associate with this discovery inquiry.
           </p>
         </div>
 
@@ -268,7 +268,7 @@ export const HotelSelectorModal: React.FC<HotelSelectorModalProps> = ({
       <div className="p-4 sm:p-6 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between shrink-0">
         <div className="text-xs text-neutral-600">
           <strong className="text-black font-semibold">{selectedIds.length}</strong>{' '}
-          {selectedIds.length === 1 ? 'sanctuary' : 'sanctuaries'} selected
+          {selectedIds.length === 1 ? 'property' : 'properties'} selected
         </div>
 
         <div className="flex items-center space-x-2.5">

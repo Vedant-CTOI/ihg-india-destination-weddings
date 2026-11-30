@@ -126,7 +126,7 @@ export const HotelsExploration: React.FC<HotelsExplorationProps> = ({ onSelectHo
               <span className="home-hotel-veil absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
               <span className="on-photo home-hotel-copy absolute inset-x-0 bottom-0 p-4 lg:p-5 text-white">
                 <span className="home-hotel-loc block text-[10px] uppercase tracking-[0.28em] text-white/70 mb-1.5 truncate">
-                  <span className="tabular-nums">{String(hi + 1).padStart(2, '0')}</span> · Lorem Ipsum
+                  Lorem Ipsum
                 </span>
                 <span className="home-hotel-name block font-serif font-normal leading-[1.05] text-[clamp(1.25rem,1.9vw,1.75rem)]">{hotel.name.replace(/ Today$/, '')}</span>
                 <span className="home-hotel-meta block mt-1.5 text-[13px] font-light leading-snug text-white/85">{hotel.capacityMin}–{hotel.capacityMax} Guests · {hotel.roomsCount} Rooms</span>
@@ -226,17 +226,17 @@ export const HotelsExploration: React.FC<HotelsExplorationProps> = ({ onSelectHo
                   <div className="font-serif text-sm font-semibold text-black mt-1">
                     {previewHotel.priceBand}
                   </div>
-                  <span className="text-[10px] text-neutral-500">Full Sanctuary</span>
+                  <span className="text-[10px] text-neutral-500">Full Property</span>
                 </div>
               </div>
 
               {/* Overview */}
               <div>
                 <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold block mb-1">
-                  Sanctuary Overview
+                  Property Overview
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                  {previewHotel.overview || 'A premier IHG destination sanctuary engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
+                  {previewHotel.overview || 'A premier IHG destination property engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
                 </p>
                 {previewHotel.airportDistance && (
                   <div className="flex items-center space-x-1.5 text-xs text-neutral-800 mt-2 font-medium">
@@ -290,7 +290,7 @@ export const HotelsExploration: React.FC<HotelsExplorationProps> = ({ onSelectHo
 
                 <div>
                   <span className="text-[10px] uppercase tracking-wider text-black font-bold block mb-2">
-                    Sanctuary Highlights
+                    Property Highlights
                   </span>
                   <ul className="space-y-1.5 text-xs text-neutral-700 font-light">
                     {previewHotel.keyHighlights.map((h, i) => (
@@ -332,7 +332,7 @@ export const HotelsExploration: React.FC<HotelsExplorationProps> = ({ onSelectHo
                   onClick={() => setPreviewHotel(null)}
                   className="bg-black hover:bg-neutral-800 text-white px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium transition-all shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer text-center"
                 >
-                  <span>Enquire for This Sanctuary</span>
+                  <span>Enquire for This Property</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>

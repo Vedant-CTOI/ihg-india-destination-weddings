@@ -119,44 +119,7 @@ export const DiscoveryForm: React.FC<DiscoveryFormProps> = ({
         >
           <form onSubmit={handleSubmit} className="space-y-5">
 
-            {/* 1. Persona */}
-            <div>
-              <label className="font-serif text-base text-black font-normal block mb-2">
-                Persona
-              </label>
-              {/* Mobile-only: persona as single-select dropdown (CSS toggles button row vs select) */}
-              <select
-                value={formDataPersona}
-                onChange={(e) => setFormDataPersona(e.target.value)}
-                className="persona-select-mobile w-full border border-neutral-300 rounded-xl px-3 py-2.5 text-sm font-sans bg-white cursor-pointer hidden"
-                aria-label="Persona"
-              >
-                {(['Bride or Groom', 'Family', 'Wedding Planner'] as string[]).map((p) => (
-                  <option key={p} value={p}>{p}</option>
-                ))}
-              </select>
-              <div className="persona-buttons-web grid grid-cols-3 gap-2">
-                {(['Bride or Groom', 'Family', 'Wedding Planner'] as string[]).map((persona) => {
-                  const isSelected = formDataPersona === persona;
-                  return (
-                    <button
-                      type="button"
-                      key={persona}
-                      onClick={() => setFormDataPersona(persona)}
-                      className={`py-2.5 px-2 rounded-xl border text-center transition-all cursor-pointer ${
-                        isSelected
-                          ? 'border-black bg-black text-white font-medium shadow-2xs'
-                          : 'border-neutral-200 text-neutral-700 hover:border-black bg-neutral-50'
-                      }`}
-                    >
-                      <span className="block text-xs">{persona}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 2. Core fields — Name (own row), Email (own row) */}
+            {/* 1. Core fields — Name (own row), Email (own row) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="form-field-name sm:col-span-2">
                 <label className={labelCls}>Name *</label>

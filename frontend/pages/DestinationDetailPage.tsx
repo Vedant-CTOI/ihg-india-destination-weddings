@@ -190,14 +190,14 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                 Portfolio under {destination.genre}
               </span>
               <h2 className="font-serif text-2xl text-black font-normal">
-                IHG Properties ({genreHotels.length} Sanctuaries)
+                IHG Properties ({genreHotels.length} Properties)
               </h2>
               <p className="text-xs text-neutral-500 font-light mt-0.5">
                 Explore properties offering authentic {destination.genre.toLowerCase()} settings and specialized event infrastructure.
               </p>
             </div>
             <span className="text-xs text-neutral-400 font-light">
-              Click any property to inspect full sanctuary showcase & layouts
+              Click any property to inspect full property showcase & layouts
             </span>
           </div>
 
@@ -258,7 +258,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
                     type="button"
                     className="w-full text-center border border-neutral-300 group-hover:bg-black group-hover:text-white text-black text-[11px] uppercase tracking-wider font-medium py-2.5 rounded-xl transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
                   >
-                    <span>View Sanctuary Showcase</span>
+                    <span>View Property Showcase</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -271,7 +271,7 @@ export const DestinationDetailPage: React.FC<DestinationDetailPageProps> = ({
         <div className="pt-6 border-t border-neutral-200">
           <div className="max-w-2xl mb-6">
             <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-semibold block mb-1">
-              Sanctuary Standards
+              Property Standards
             </span>
             <h2 className="font-serif text-2xl text-black font-normal">
               5-Point Ceremonial Audit for {destination.genre}

@@ -253,12 +253,12 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
                     </button>
                   )}
                 </label>
-                <div className="filter-count shrink-0 flex items-center gap-2 text-[11px] text-neutral-500 whitespace-nowrap pl-1">
-                  <span>Showing <strong className="text-black font-medium">{filteredHotels.length}</strong> {filteredHotels.length === 1 ? 'sanctuary' : 'sanctuaries'}</span>
-                  {hasActiveFilters && (
+                {hasActiveFilters && (
+                  <div className="filter-count shrink-0 flex items-center gap-2 text-[11px] text-neutral-500 whitespace-nowrap pl-1">
+                    <span>Showing <strong className="text-black font-medium">{filteredHotels.length}</strong> {filteredHotels.length === 1 ? 'property' : 'properties'}</span>
                     <button type="button" onClick={handleClearAllFilters} className="text-[10px] text-neutral-500 hover:text-black font-medium underline uppercase tracking-wider cursor-pointer">Reset All Filters</button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
           </div>
         </div>
@@ -268,7 +268,7 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
           <div className="text-center py-20 bg-neutral-50 rounded-2xl border border-dashed border-neutral-300 space-y-3">
             <span className="inline-block w-8 h-8 border border-neutral-400 mx-auto" />
             <h3 className="font-serif text-xl text-black font-normal">
-              No sanctuaries matched your current filters.
+              No properties matched your current filters.
             </h3>
             <p className="text-xs text-neutral-500 font-light max-w-sm mx-auto">
               Try a different occasion or clearing the search query to view available properties.
@@ -309,7 +309,7 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
                         <div className="on-photo absolute inset-x-0 bottom-0 p-7 text-white">
                           <span className="block text-[11px] uppercase tracking-[0.28em] text-white/75 mb-3 whitespace-nowrap">Lorem ipsum dolor sit amet</span>
                           <h3 className="font-serif font-normal leading-[0.95] tracking-[-0.015em] text-[clamp(2.2rem,3.6vw,3.6rem)] whitespace-nowrap">
-                            <span className="text-white/55 mr-3 text-[0.55em] align-middle">{String(k + 1).padStart(2, '0')}</span>{name}
+                            {name}
                           </h3>
                           <div className="grid transition-[grid-template-rows,opacity] duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
                                style={{ gridTemplateRows: active ? '1fr' : '0fr', opacity: active ? 1 : 0 }}>
@@ -365,7 +365,6 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
                            onError={(e) => { (e.target as HTMLImageElement).src = PLACEHOLDER_IMG; }} />
                       <div className="dest-tile-veil absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-700" />
                       <div className="on-photo absolute inset-x-0 bottom-0 p-4 lg:p-5 text-white">
-                        <span className="block text-[10px] uppercase tracking-[0.28em] text-white/70 mb-1.5 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                         <h3 className="font-serif font-normal leading-[1.05] text-[clamp(1.25rem,1.9vw,1.75rem)]">{name}</h3>
                         <p className="dest-tile-copy mt-1.5 text-[13px] font-light leading-snug text-white/85">Lorem ipsum dolor sit amet, consectetur adipiscing.</p>
                         <span className="dest-tile-cta mt-3 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] font-medium border-b border-white/70 pb-0.5">
@@ -473,17 +472,17 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
                   <div className="font-serif text-sm font-semibold text-black mt-1">
                     {popupHotel.priceBand}
                   </div>
-                  <span className="text-[10px] text-neutral-500">Full Sanctuary</span>
+                  <span className="text-[10px] text-neutral-500">Full Property</span>
                 </div>
               </div>
 
               {/* Overview */}
               <div>
                 <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold block mb-1">
-                  Sanctuary Overview
+                  Property Overview
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                  {popupHotel.overview || 'A premier IHG destination sanctuary engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
+                  {popupHotel.overview || 'A premier IHG destination property engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
                 </p>
                 {popupHotel.airportDistance && (
                   <p className="text-[11px] text-neutral-500 font-light mt-2">

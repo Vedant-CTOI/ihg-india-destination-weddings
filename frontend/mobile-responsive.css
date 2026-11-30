@@ -99,6 +99,89 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
   background: var(--p-maroon-d) !important;
   background-color: var(--p-maroon-d) !important;
 }
+/* V7 Shared: Angular filter bars across Destination & Hotels pages (desktop + mobile) */
+html:not(.layout-mobile) body #root .dest-page .filter-bar,
+html:not(.layout-mobile) body #root .hotels-page .filter-bar,
+html:not(.layout-mobile) body #root .dest-page .filter-bar .filter-field,
+html:not(.layout-mobile) body #root .hotels-page .filter-bar .filter-field,
+html:not(.layout-mobile) body #root .dest-page .filter-bar input,
+html:not(.layout-mobile) body #root .hotels-page .filter-bar input,
+html:not(.layout-mobile) body #root .dest-page .filter-bar select,
+html:not(.layout-mobile) body #root .hotels-page .filter-bar select,
+html:not(.layout-mobile) body #root .dest-page .filter-bar button,
+html:not(.layout-mobile) body #root .hotels-page .filter-bar button,
+html:not(.layout-mobile) body #root .dest-page .filter-bar .absolute,
+html:not(.layout-mobile) body #root .hotels-page .filter-bar .absolute {
+  border-radius: 0 !important;
+}
+/* V7 Shared: Venue detail spec labels in Bridal Maroon (transparent bg, full contrast — beats index.html PALETTE attribute overrides) */
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-spec-dt:not(#_x):not(#_y),
+html:not(.layout-mobile) body:is(*) #root main .hd-spec-lbl:not(#_x):not(#_y) {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #89384A !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-spec-dt:not(#_x):not(#_y) *,
+html:not(.layout-mobile) body:is(*) #root main .hd-spec-lbl:not(#_x):not(#_y) * {
+  color: #89384A !important;
+  opacity: 1 !important;
+}
+/* V7 Shared: Sticky venue bar upfront labels & active maroon indicator */
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-jb-btn .hf-jb-sub:not(#_x):not(#_y) {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--p-ink) !important;
+}
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-jb-btn.is-active .hf-jb-sub:not(#_x):not(#_y) {
+  color: #89384A !important;
+  font-weight: 600 !important;
+}
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-jb-btn .hf-jb-line:not(#_x):not(#_y) {
+  background: #89384A !important;
+  background-color: #89384A !important;
+}
+/* V7 Shared: Hotel phone & email links larger & bolder across sticky venue bar + closing CTA */
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-bar-contact a:not(#_x):not(#_y),
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-cta-contacts a.hf-contact-link:not(#_x):not(#_y),
+html:not(.layout-mobile) body:is(*) #root main .hd-contact-link:not(#_x):not(#_y) {
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-cta-contacts a.hf-contact-link:not(#_x):not(#_y) {
+  font-size: 14.5px !important;
+  color: var(--p-ink) !important;
+}
+html:not(.layout-mobile) body:is(*) #root .hotel-feature .hf-cta-contacts a.hf-contact-link:not(#_x):not(#_y) svg {
+  color: #89384A !important;
+}
+html:not(.layout-mobile) body:is(*) #root main .hd-contact-link:not(#_x):not(#_y) {
+  font-size: 14.5px !important;
+}
+/* V7 Shared: Footer IHG Hotels & Resorts horizontal logo + 2026 gray brand bar sitting directly on clean ivory base (zero sandy rectangle) */
+html:not(.layout-mobile) body:is(*) #root footer:last-of-type:not(#_x):not(#_y) {
+  background-color: var(--p-ivory) !important;
+}
+html:not(.layout-mobile) body:is(*) #root footer img.ft-ihg-logo:not(#_x):not(#_y) {
+  height: 34px !important;
+  width: auto !important;
+  max-width: 220px !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+html:not(.layout-mobile) body:is(*) #root footer .ft-logos:not(#_x):not(#_y),
+html:not(.layout-mobile) body:is(*) #root footer div:has(> img[src*="ihg-footer-brand"]):not(#_x):not(#_y),
+html:not(.layout-mobile) body:is(*) #root footer div:has(> img.ft-brand-bar-img):not(#_x):not(#_y) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:not(.layout-mobile) body:is(*) #root footer img.ft-brand-bar-img:not(#_x):not(#_y) {
+  width: 100% !important;
+  height: auto !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
 
 /* ── Touch-only interaction adaptations (hover-hidden CTAs stay accessible on touch devices) ── */
 @media (hover: none) {
@@ -251,10 +334,15 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     color: #fff !important;
   }
 
-  /* ── 1B. 01 HERO BANNER (keep L→R intro mask, L→R horizontal push-scroll, settle zoom, masked rise) ── */
-  html:not(.layout-mobile) body #root .landing-home section.cine {
+  /* ── 1B. 01 HERO BANNER (scoped strictly to Hero .cine.grain so #destinations & #hotels-exploration never lock to 100svh) ── */
+  html:not(.layout-mobile) body #root .landing-home section.cine.grain {
     height: 100svh !important;
     min-height: 540px !important;
+  }
+  html:not(.layout-mobile) body #root .landing-home section#destinations,
+  html:not(.layout-mobile) body #root .landing-home section#hotels-exploration {
+    height: auto !important;
+    min-height: 0 !important;
   }
   html:not(.layout-mobile) body #root .landing-home section.cine .on-photo > div.mt-auto {
     padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
@@ -421,76 +509,66 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .dest-band-media {
     aspect-ratio: auto !important;
-    height: clamp(490px, 128vw, 600px) !important;
-    min-height: 480px !important;
+    height: clamp(380px, 102vw, 480px) !important;
+    min-height: 360px !important;
   }
-  /* Colour-block reveal seamlessly adapted to full-width mobile band */
+  /* Retain V6 signature vertical translucent-sand strip on the photo (inset from left edge like web V6) */
   html:not(.layout-mobile) body #root .landing-home #destinations .dd-stage {
-    --dd-px: 0px;
-    --dd-pw: 100%;
+    --dd-px: clamp(14px, 4.2vw, 44px);
+    --dd-pw: clamp(206px, 56vw, 310px);
   }
-  html:not(.layout-mobile) body #root .landing-home #destinations .dd-stage .dd-blk-1 {
-    top: auto !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: 48% !important;
-  }
-  html:not(.layout-mobile) body #root .landing-home #destinations .dd-stage .dd-blk-2 {
-    top: 0 !important;
-    left: 0 !important;
-    right: auto !important;
-    width: 56% !important;
-    height: 52% !important;
-  }
-  html:not(.layout-mobile) body #root .landing-home #destinations .dd-stage .dd-blk-3 {
-    top: 0 !important;
-    bottom: auto !important;
-    left: 56% !important;
-    right: 0 !important;
-    height: 52% !important;
-  }
-  /* Diagonal smooth transparent-to-solid sand panel anchored across bottom half — zero top blur seam */
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-card .on-photo.dd-panel {
-    top: auto !important;
+    top: 0 !important;
     bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
+    left: var(--dd-px) !important;
+    right: auto !important;
+    width: var(--dd-pw) !important;
+    min-width: 0 !important;
+    display: grid !important;
+    align-items: end !important;
+    overflow: hidden !important;
+    background: linear-gradient(160deg,
+      rgba(229, 219, 204, 0.42) 0%,
+      rgba(228, 217, 201, 0.58) 16%,
+      rgba(225, 213, 196, 0.78) 30%,
+      rgba(222, 209, 192, 0.93) 40%,
+      rgba(220, 206, 188, 0.98) 48%,
+      rgba(214, 199, 179, 1) 64%,
+      rgba(212, 197, 176, 1) 100%) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+  html:not(.layout-mobile) body #root .landing-home #destinations .dd-panel > .dd-txt {
+    grid-area: 1 / 1 !important;
     width: 100% !important;
     min-width: 0 !important;
-    background: linear-gradient(174deg,
-      rgba(229, 219, 204, 0) 0%,
-      rgba(229, 219, 204, 0.45) 14%,
-      rgba(225, 213, 196, 0.85) 28%,
-      rgba(222, 209, 192, 0.96) 42%,
-      rgba(214, 199, 179, 1) 66%,
-      rgba(212, 197, 176, 1) 100%) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-inner {
-    padding: 44px 20px 54px 20px !important;
+    padding: 0 clamp(14px, 4vw, 28px) clamp(44px, 11vw, 56px) clamp(16px, 4.5vw, 32px) !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-name {
-    font-size: clamp(1.85rem, 7.2vw, 2.6rem) !important;
-    line-height: 0.98 !important;
+    font-size: clamp(1.5rem, 6.2vw, 2.35rem) !important;
+    line-height: 0.96 !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-name > span.dd-num {
     margin: 0 0 4px !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-card .home-dest-copy {
-    font-size: 13px !important;
-    line-height: 1.55 !important;
-    max-width: 44ch !important;
+    font-size: clamp(11px, 2.95vw, 12.5px) !important;
+    line-height: 1.48 !important;
+    max-width: none !important;
     margin-top: 8px !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-card .home-dest-cta {
-    margin-top: 16px !important;
-    font-size: 10.5px !important;
-    letter-spacing: 0.16em !important;
-    padding-bottom: 5px !important;
-    min-height: 32px !important;
+    margin-top: 14px !important;
+    font-size: clamp(8.5px, 2.35vw, 10px) !important;
+    letter-spacing: 0.1em !important;
+    padding-bottom: 4px !important;
+    min-height: 28px !important;
+    gap: 6px !important;
+    max-width: 100% !important;
   }
   /* Hide prev/next arrows on mobile & tablet — swipe gesture + bottom dots carry navigation */
   html:not(.layout-mobile) body #root .landing-home #destinations button[aria-label="Previous wedding genre"],
@@ -498,7 +576,7 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     display: none !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .dest-band-dots {
-    bottom: 18px !important;
+    bottom: 14px !important;
     gap: 8px !important;
   }
 
@@ -1181,103 +1259,128 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     letter-spacing: 0.14em !important;
     font-size: 10.5px !important;
   }
-  /* Facts strip: all 5 items (Setting · Rooms · Capacity · No. of Venues · Transit) in ONE single-line strip */
+  /* Facts strip (Choice A): clean mobile-friendly 2-row architectural band — 3 on top (Setting · Rooms · Capacity), 2 on bottom (No. of Venues · Transit) */
   html:not(.layout-mobile) body #root .hotel-feature section:has(.hf-facts) > div {
-    padding-top: 20px !important;
-    padding-bottom: 20px !important;
-    padding-left: 8px !important;
-    padding-right: 8px !important;
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-facts {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     gap: 0 !important;
     row-gap: 0 !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div {
-    grid-column: auto !important;
+    border-right: 0 !important;
     border-top: 0 !important;
-    border-right: 1px solid rgba(137, 56, 74, 0.22) !important;
-    padding: 4px 3px !important;
+    padding: 12px 8px !important;
     min-width: 0 !important;
   }
-  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:last-child {
-    border-right: 0 !important;
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(1),
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(2),
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(3) {
+    grid-column: span 2 / span 2 !important;
+    padding-top: 4px !important;
+    padding-bottom: 16px !important;
+  }
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(1),
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(2) {
+    border-right: 1px solid rgba(137, 56, 74, 0.22) !important;
+  }
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(4),
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(5) {
+    grid-column: span 3 / span 3 !important;
+    border-top: 1px solid rgba(137, 56, 74, 0.22) !important;
+    padding-top: 16px !important;
+    padding-bottom: 4px !important;
+  }
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(4) {
+    border-right: 1px solid rgba(137, 56, 74, 0.22) !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div > span:first-child {
-    font-size: clamp(6.5px, 1.85vw, 9px) !important;
-    letter-spacing: 0.08em !important;
-    line-height: 1.2 !important;
-    margin-bottom: 6px !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1.25 !important;
+    margin-bottom: 8px !important;
     white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    max-width: 100% !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div > div {
     height: auto !important;
-    min-height: clamp(1.6rem, 5.6vw, 2.2rem) !important;
+    min-height: 30px !important;
     min-width: 0 !important;
     max-width: 100% !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div > div > div {
-    font-size: clamp(0.76rem, 2.9vw, 1.28rem) !important;
-    line-height: 1.12 !important;
+    font-size: clamp(1.25rem, 5.2vw, 1.75rem) !important;
+    line-height: 1.08 !important;
+    white-space: nowrap !important;
+  }
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(1) > div > div,
+  html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div:nth-child(5) > div > div {
+    font-size: clamp(1.05rem, 4.2vw, 1.35rem) !important;
     white-space: normal !important;
-    word-break: break-word !important;
-    max-width: 100% !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-facts > div > span:last-child {
-    font-size: clamp(7.5px, 2vw, 10px) !important;
-    margin-top: 5px !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    max-width: 100% !important;
+    font-size: 11px !important;
+    margin-top: 6px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
   }
-  /* Standard Hotel Detail (Hotels 2–10) quick metrics strip: same single-line 5-col layout */
+  /* Standard Hotel Detail (Hotels 2–10) quick metrics band: same legible 2-row (3 top + 2 bottom) layout */
   html:not(.layout-mobile) body #root main .hotel-metrics {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     gap: 0 !important;
-    padding: 14px 6px !important;
+    padding: 16px 10px !important;
+    border-radius: 0 !important;
   }
   html:not(.layout-mobile) body #root main .hotel-metrics > div {
     min-width: 0 !important;
-    padding: 2px 3px !important;
+    padding: 10px 6px !important;
+  }
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(1),
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(2),
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(3) {
+    grid-column: span 2 / span 2 !important;
+    padding-top: 4px !important;
+    padding-bottom: 14px !important;
+  }
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(1),
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(2) {
     border-right: 1px solid rgba(58, 48, 38, 0.14) !important;
   }
-  html:not(.layout-mobile) body #root main .hotel-metrics > div:last-child {
-    border-right: 0 !important;
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(4),
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(5) {
+    grid-column: span 3 / span 3 !important;
+    border-top: 1px solid rgba(58, 48, 38, 0.14) !important;
+    padding-top: 14px !important;
+    padding-bottom: 4px !important;
+  }
+  html:not(.layout-mobile) body #root main .hotel-metrics > div:nth-child(4) {
+    border-right: 1px solid rgba(58, 48, 38, 0.14) !important;
   }
   html:not(.layout-mobile) body #root main .hotel-metrics > div > span:first-child {
-    font-size: clamp(6.5px, 1.8vw, 8.5px) !important;
-    letter-spacing: 0.06em !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    font-size: 9.5px !important;
+    letter-spacing: 0.16em !important;
   }
   html:not(.layout-mobile) body #root main .hotel-metrics > div > div {
-    font-size: clamp(0.75rem, 2.8vw, 1.05rem) !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    margin-top: 4px !important;
   }
   html:not(.layout-mobile) body #root main .hotel-metrics > div > div span[aria-hidden="true"] {
     display: none !important;
   }
   html:not(.layout-mobile) body #root main .hotel-metrics > div > span:last-child {
-    font-size: clamp(7.5px, 1.9vw, 9.5px) !important;
+    font-size: 10.5px !important;
+    margin-top: 3px !important;
     display: block !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-about-photo {
     aspect-ratio: 4 / 3 !important;
     min-height: 240px !important;
   }
-  /* Sticky Venue Jumpbar: sits flush under mobile header, left-aligned scrollable venue tabs, zero overlap! */
+  /* Sticky Venue Jumpbar: sits flush under mobile header, upfront venue thumbnails + bold contact info */
   html:not(.layout-mobile) body #root .hotel-feature .hf-jumpbar {
     top: calc(72px + env(safe-area-inset-top, 0px)) !important;
   }
@@ -1285,7 +1388,7 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     flex-wrap: nowrap !important;
     justify-content: flex-start !important;
     align-items: center !important;
-    gap: 18px !important;
+    gap: 14px !important;
     padding-left: 16px !important;
     padding-right: 16px !important;
     -webkit-overflow-scrolling: touch;
@@ -1294,31 +1397,48 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     position: static !important;
     transform: none !important;
     flex-shrink: 0 !important;
-    padding-top: 8px !important;
-    padding-bottom: 8px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
     padding-right: 16px !important;
-    gap: 4px !important;
-    border-right: 1px solid rgba(58, 48, 38, 0.16) !important;
+    gap: 5px !important;
+    border-right: 1px solid rgba(58, 48, 38, 0.18) !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-bar-hotel > span:first-child {
-    font-size: 14px !important;
+    font-size: 15px !important;
   }
-  /* Keep V6 phone + email contact links directly under Crowne Plaza Today on the sticky venue carousel */
+  /* Larger, bolder hotel phone + email directly under Crowne Plaza Today */
   html:not(.layout-mobile) body #root .hotel-feature .hf-bar-contact {
     display: flex !important;
     flex-direction: column !important;
-    gap: 2px !important;
-    font-size: 10.5px !important;
+    gap: 3px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
     line-height: 1.25 !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-bar-contact a {
     color: var(--p-ink) !important;
-    opacity: 0.85 !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-bar-contact svg {
     color: var(--p-maroon) !important;
-    width: 11px !important;
-    height: 11px !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+  /* Upfront venue thumbnails cleanly proportioned for mobile horizontal scroll */
+  html:not(.layout-mobile) body #root .hotel-feature .hf-jumpbar .hf-jb-btn {
+    width: 104px !important;
+    height: 92px !important;
+  }
+  html:not(.layout-mobile) body #root .hotel-feature .hf-jumpbar .hf-jb-photo {
+    width: 104px !important;
+    height: 58px !important;
+    top: 8px !important;
+  }
+  html:not(.layout-mobile) body #root .hotel-feature .hf-jumpbar .hf-jb-sub {
+    bottom: 6px !important;
+    font-size: 9px !important;
+    letter-spacing: 0.16em !important;
   }
   html:not(.layout-mobile) body #root .hotel-feature .hf-venues > div:first-child {
     padding-top: 44px !important;
@@ -1370,21 +1490,77 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     border-top: 1px solid rgba(137, 56, 74, 0.22) !important;
     background-color: #F9F7EF !important;
     color: #3A3026 !important;
+    overflow: hidden !important;
   }
   html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-close {
     background-color: #E5DBCC !important;
-    border-bottom-color: rgba(58, 48, 38, 0.14) !important;
+    border-bottom: 1px solid rgba(58, 48, 38, 0.14) !important;
+    height: 48px !important;
   }
   html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-close * {
     color: #89384A !important;
   }
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-scroll {
+    padding: 20px 20px 16px !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-head {
+    margin-bottom: 20px !important;
+    padding-bottom: 16px !important;
+    border-bottom-color: rgba(58, 48, 38, 0.14) !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-eyebrow {
+    color: #A8621E !important;
+  }
   html:not(.layout-mobile) body .resp-enquiry-sheet h3 {
     font-family: "Arpona", "Bodoni Moda", serif !important;
     color: #89384A !important;
-    font-size: 24px !important;
+    font-size: 28px !important;
+    line-height: 1.08 !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-sub,
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-sub strong {
+    color: #5B5750 !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-sub strong {
+    color: #3A3026 !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet form {
+    gap: 16px !important;
   }
   html:not(.layout-mobile) body .resp-enquiry-sheet form label {
     color: #5B5750 !important;
+    opacity: 1 !important;
+  }
+  /* Crisp high-contrast consent checkboxes & copy matching the main Enquire page */
+  html:not(.layout-mobile) body .resp-enquiry-sheet form label:has(input[type="checkbox"]) span {
+    color: #3A3026 !important;
+    opacity: 1 !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet form label:has(input[type="checkbox"]) span span {
+    color: #89384A !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet form input[type="checkbox"] {
+    accent-color: #89384A !important;
+    border-color: rgba(58, 48, 38, 0.38) !important;
+  }
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-privacy {
+    color: #5B5750 !important;
+    opacity: 0.8 !important;
+  }
+  /* Clean selected hotel tag pill */
+  html:not(.layout-mobile) body .resp-enquiry-sheet form .rounded-full.border-neutral-300 {
+    background-color: #EFE8DC !important;
+    border-color: rgba(137, 56, 74, 0.25) !important;
+    color: #3A3026 !important;
   }
   html:not(.layout-mobile) body .resp-enquiry-sheet .hf-form input:not([type="checkbox"]),
   html:not(.layout-mobile) body .resp-enquiry-sheet .hf-form textarea,
@@ -1394,7 +1570,7 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
   html:not(.layout-mobile) body .resp-enquiry-sheet form .relative > button[type="button"],
   html:not(.layout-mobile) body .resp-enquiry-sheet form .hotel-dd > button {
     background: #fff !important;
-    border: 1px solid rgba(58, 48, 38, 0.14) !important;
+    border: 1px solid rgba(58, 48, 38, 0.16) !important;
     border-radius: 12px !important;
     color: #3A3026 !important;
     padding: 10px 12px !important;
@@ -1402,7 +1578,7 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
   html:not(.layout-mobile) body .resp-enquiry-sheet form input::placeholder,
   html:not(.layout-mobile) body .resp-enquiry-sheet form textarea::placeholder,
   html:not(.layout-mobile) body .resp-enquiry-sheet form button .text-neutral-400 {
-    color: rgba(91, 87, 80, 0.72) !important;
+    color: #777066 !important;
     opacity: 1 !important;
   }
   /* Turn placeholder empty-square dropdown icons into crisp chevrons inside the sheet */
@@ -1415,33 +1591,12 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     transform: translateY(-2px) rotate(45deg);
     margin-right: 4px;
   }
-  html:not(.layout-mobile) body .resp-enquiry-sheet .persona-buttons-web {
-    border-bottom: 0 !important;
-  }
-  html:not(.layout-mobile) body .resp-enquiry-sheet .persona-buttons-web button {
-    border-radius: 9999px !important;
-    background: #fff !important;
-    border: 1px solid rgba(58, 48, 38, 0.12) !important;
-    color: #5B5750 !important;
-  }
-  html:not(.layout-mobile) body .resp-enquiry-sheet .persona-buttons-web button::after {
-    display: none !important;
-  }
-  html:not(.layout-mobile) body .resp-enquiry-sheet .persona-buttons-web button.bg-black {
-    background: #89384A !important;
-    border-color: #89384A !important;
-    color: #fff !important;
-  }
-  html:not(.layout-mobile) body .resp-enquiry-sheet .persona-buttons-web button.bg-black * {
-    color: #fff !important;
-  }
-  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-submit {
+  /* Dedicated flex-pinned sheet footer OUTSIDE the scroll container — zero bleed-through */
+  html:not(.layout-mobile) body .resp-enquiry-sheet .resp-sheet-footer {
     background-color: #F9F7EF !important;
-    border-top-color: rgba(58, 48, 38, 0.14) !important;
-    margin-bottom: -24px !important;
-    margin-left: -24px !important;
-    margin-right: -24px !important;
-    padding: 12px 24px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    border-top: 1px solid rgba(58, 48, 38, 0.14) !important;
+    padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -8px 20px -12px rgba(58, 48, 38, 0.16) !important;
   }
   html:not(.layout-mobile) body .resp-enquiry-sheet button[type="submit"] {
     background: #89384A !important;
@@ -1449,6 +1604,8 @@ html:not(.layout-mobile) body #root header.header-over-hero button.bg-black:hove
     color: #fff !important;
     border-radius: 9999px !important;
     letter-spacing: 0.2em !important;
+    height: 48px !important;
+    min-height: 48px !important;
   }
   html:not(.layout-mobile) body .resp-enquiry-sheet button[type="submit"] * {
     color: #fff !important;

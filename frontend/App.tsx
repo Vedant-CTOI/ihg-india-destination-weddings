@@ -28,9 +28,69 @@ import { SitemapPage } from './pages/SitemapPage';
 import { LegalInfoPage } from './pages/LegalInfoPage';
 import { GoToTopButton } from './components/GoToTopButton';
 
+const viewToHash = (view: PageView, anchor?: string): string => {
+  switch (view.type) {
+    case 'home': return anchor ? `#/${anchor}` : '#/';
+    case 'about-page': return '#/about';
+    case 'lorem-page': return '#/loyalty';
+    case 'genre-listing': return '#/destinations';
+    case 'genre-detail': return `#/genre/${encodeURIComponent(view.genreId)}`;
+    case 'destination-detail': return `#/destination/${encodeURIComponent(view.destinationId)}`;
+    case 'all-hotels': return view.selectedCity ? `#/hotels/${encodeURIComponent(view.selectedCity)}` : '#/hotels';
+    case 'hotel-detail': return `#/hotel/${encodeURIComponent(view.hotelId)}`;
+    case 'all-stories': return view.selectedCategory ? `#/real-weddings/${encodeURIComponent(view.selectedCategory)}` : '#/real-weddings';
+    case 'story-detail': return `#/story/${encodeURIComponent(view.storyId)}`;
+    case 'conversation': {
+      const qs = new URLSearchParams();
+      if (view.prefilledDestination) qs.set('dest', view.prefilledDestination);
+      if (view.prefilledHotel) qs.set('hotel', view.prefilledHotel);
+      const q = qs.toString();
+      return q ? `#/enquire?${q}` : '#/enquire';
+    }
+    case 'legal-info': return `#/legal/${view.initialTab || 'terms'}`;
+    case 'sitemap': return '#/sitemap';
+  }
+};
+
+const hashToView = (rawHash: string): PageView => {
+  const clean = (rawHash || '').replace(/^#\/?/, '');
+  if (!clean) return { type: 'home' };
+  const [pathPart, queryPart] = clean.split('?');
+  const segs = pathPart.split('/').filter(Boolean).map((s) => decodeURIComponent(s));
+  const [head, arg] = segs;
+  switch (head) {
+    case 'about': return { type: 'about-page' };
+    case 'loyalty': return { type: 'lorem-page' };
+    case 'destinations': return { type: 'genre-listing' };
+    case 'genre': return arg ? { type: 'genre-detail', genreId: arg } : { type: 'genre-listing' };
+    case 'destination': return arg ? { type: 'destination-detail', destinationId: arg } : { type: 'genre-listing' };
+    case 'hotels': return { type: 'all-hotels', selectedCity: arg };
+    case 'hotel': return arg ? { type: 'hotel-detail', hotelId: arg } : { type: 'all-hotels' };
+    case 'real-weddings': return { type: 'all-stories', selectedCategory: arg };
+    case 'story': return arg ? { type: 'story-detail', storyId: arg } : { type: 'all-stories' };
+    case 'enquire': {
+      const qs = new URLSearchParams(queryPart || '');
+      return {
+        type: 'conversation',
+        prefilledDestination: qs.get('dest') || undefined,
+        prefilledHotel: qs.get('hotel') || undefined,
+      };
+    }
+    case 'legal': return { type: 'legal-info', initialTab: arg === 'privacy' ? 'privacy' : 'terms' };
+    case 'sitemap': return { type: 'sitemap' };
+    default: return { type: 'home' };
+  }
+};
+
+const viewsEqual = (a: PageView, b: PageView): boolean => JSON.stringify(a) === JSON.stringify(b);
+
 export const App: React.FC = () => {
-  // Navigation state (Default is home)
-  const [currentView, setCurrentView] = useState<PageView>({ type: 'home' });
+  // Navigation state synced with window.history so browser Back/Forward & iOS swipe-back work natively
+  const [currentView, setCurrentView] = useState<PageView>(() =>
+    typeof window !== 'undefined' ? hashToView(window.location.hash) : { type: 'home' }
+  );
+  const currentViewRef = useRef<PageView>(currentView);
+  currentViewRef.current = currentView;
 
   // --- Client commenting system (prototype-only overlay) ---
   // Tracks which genre the homepage carousel is currently showing (for header nav)
@@ -42,13 +102,37 @@ export const App: React.FC = () => {
   const [pendingInquiryData, setPendingInquiryData] = useState<InquiryFormData | null>(null);
   const [consentFlowStep, setConsentFlowStep] = useState<'none' | 'notification'>('none');
 
+  // Seed initial history state + listen to browser Back / Forward (popstate)
+  useEffect(() => {
+    const initial = currentViewRef.current;
+    try {
+      window.history.replaceState({ view: initial }, '', window.location.hash || viewToHash(initial));
+    } catch {}
+    const onPop = (e: PopStateEvent) => {
+      const next: PageView = e.state?.view || hashToView(window.location.hash);
+      setCurrentView(next);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const navigate = (next: PageView, anchor?: string) => {
+    const same = viewsEqual(currentViewRef.current, next);
+    setCurrentView(next);
+    if (!same || anchor) {
+      try {
+        window.history.pushState({ view: next, anchor }, '', viewToHash(next, anchor));
+      } catch {}
+    }
+  };
+
   // Scroll to top whenever navigating to a separate page
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentView]);
 
   const handleNavigateHome = (anchor?: string) => {
-    setCurrentView({ type: 'home' });
+    navigate({ type: 'home' }, anchor);
     if (anchor) {
       setTimeout(() => {
         const el = document.getElementById(anchor);
@@ -60,48 +144,48 @@ export const App: React.FC = () => {
   };
 
   const handleNavigateToGenre = (genreId: string) => {
-    setCurrentView({ type: 'genre-detail', genreId });
+    navigate({ type: 'genre-detail', genreId });
   };
 
   const handleNavigateToGenreListing = () => {
-    setCurrentView({ type: 'genre-listing' });
+    navigate({ type: 'genre-listing' });
   };
 
   const handleNavigateToDestination = (destinationId: string) => {
-    setCurrentView({ type: 'destination-detail', destinationId });
+    navigate({ type: 'destination-detail', destinationId });
   };
 
   const handleNavigateToAllHotels = (city?: string) => {
-    setCurrentView({ type: 'all-hotels', selectedCity: city });
+    navigate({ type: 'all-hotels', selectedCity: city });
   };
 
   const handleNavigateToHotel = (hotelId: string) => {
-    setCurrentView({ type: 'hotel-detail', hotelId });
+    navigate({ type: 'hotel-detail', hotelId });
   };
 
   const handleNavigateToStory = (storyId: string) => {
-    setCurrentView({ type: 'story-detail', storyId });
+    navigate({ type: 'story-detail', storyId });
   };
 
   const handleNavigateToAllStories = (category?: string) => {
-    setCurrentView({ type: 'all-stories', selectedCategory: category });
+    navigate({ type: 'all-stories', selectedCategory: category });
   };
 
   const handleNavigateToAboutPage = () => {
-    setCurrentView({ type: 'about-page' });
+    navigate({ type: 'about-page' });
   };
 
   const handleNavigateToLoremPage = () => {
-    setCurrentView({ type: 'lorem-page' });
+    navigate({ type: 'lorem-page' });
   };
 
   const handleNavigateToLegal = (tab: LegalTab = 'terms') => {
-    setCurrentView({ type: 'legal-info', initialTab: tab });
+    navigate({ type: 'legal-info', initialTab: tab });
   };
 
   const handleNavigateToConversation = (prefilledDestination?: string, prefilledHotel?: string) => {
     // Always open the dedicated Conversation (lead form) page — no inline scroll on home
-    setCurrentView({ type: 'conversation', prefilledDestination, prefilledHotel });
+    navigate({ type: 'conversation', prefilledDestination, prefilledHotel });
   };
 
   // Called when user submits the inquiry form:
@@ -291,7 +375,7 @@ export const App: React.FC = () => {
       {/* 3. Footer with Terms, Privacy Policy, and FAQ Links */}
       <Footer
         onNavigateToLegal={handleNavigateToLegal}
-                onNavigateToSitemap={() => setCurrentView({ type: 'sitemap' })}
+        onNavigateToSitemap={() => navigate({ type: 'sitemap' })}
       />
 
       {/* 4. Two-Step Post-Submission Flow: Consent Form Popup -> Notification of Registration Popup */}

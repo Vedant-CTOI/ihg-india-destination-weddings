@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { WEDDING_GENRES_DATA } from '../constants';
 import { WeddingGenreInfo } from '../types';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -128,24 +128,23 @@ export const DestinationDiscovery: React.FC<DestinationDiscoveryProps> = ({ onOp
   const nameOf = (i: number) => HOME_DEST_NAMES[i] || `Destination ${i + 1}`;
 
   /* Web: destination name always on ONE line — names that don't fit the panel shrink just enough (A); names that fit
-     keep the normal size. Re-measured on slide change + resize. Go back = tag checkpoint-before-dest45-oneline */
+     keep the normal size. Runs synchronously in useLayoutEffect before paint so font size never jumps/flickers. */
   const fitRoot = useRef<HTMLDivElement | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!web) return;
     const fit = () => {
       const root = fitRoot.current; if (!root) return;
-      root.querySelectorAll<HTMLElement>('.dd-fit').forEach((el) => {
+      root.querySelectorAll<HTMLElement>('.dd-txt-in .dd-fit, .dd-txt-static .dd-fit').forEach((el) => {
         el.style.removeProperty('font-size');
         el.style.setProperty('white-space', 'nowrap', 'important');
         const box = (el.closest('.dd-txt') as HTMLElement) || el.parentElement!;
         const cs = getComputedStyle(box);
-        // available = the sand panel's width minus the text block's own side padding (the text block itself grows with content)
         const avail = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         const range = document.createRange(); range.selectNodeContents(el);
-        const need = range.getBoundingClientRect().width; // real text width (the span itself is a full-width block)
+        const need = range.getBoundingClientRect().width;
         if (avail > 0 && need > avail) {
           const base = parseFloat(getComputedStyle(el).fontSize);
-          el.style.setProperty('font-size', `${Math.floor(base * (avail / need) * 0.98 * 10) / 10}px`, 'important');
+          el.style.setProperty('font-size', `${Math.floor(base * (avail / need) * 0.96 * 10) / 10}px`, 'important');
         }
       });
     };
@@ -153,14 +152,11 @@ export const DestinationDiscovery: React.FC<DestinationDiscoveryProps> = ({ onOp
     const raf = requestAnimationFrame(fit);
     const fonts = (document as any).fonts; fonts?.ready?.then(fit);
     window.addEventListener('resize', fit);
-    // slide text is re-mounted when a transition settles — re-fit whenever the panel's content or width changes
-    const mo = new MutationObserver(() => requestAnimationFrame(fit));
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => requestAnimationFrame(fit)) : null;
     if (fitRoot.current) {
-      mo.observe(fitRoot.current, { childList: true, subtree: true });
       ro?.observe(fitRoot.current);
     }
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', fit); mo.disconnect(); ro?.disconnect(); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', fit); ro?.disconnect(); };
   }, [web, currentIndex, tick]);
   const imgOf = (i: number) => HOME_DEST_IMG[i % HOME_DEST_IMG.length];
   const focusOf = (i: number) => (i === 0 ? '58% 44%' : 'center');

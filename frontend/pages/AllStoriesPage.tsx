@@ -71,7 +71,7 @@ export const AllStoriesPage: React.FC<AllStoriesPageProps> = ({
             Real Weddings Archive
           </h2>
           <p className="rw-lede text-xs sm:text-sm text-neutral-600 font-light max-w-2xl leading-relaxed">
-            Read comprehensive case studies detailing how cross-cultural traditions, ceremonial timelines, and dietary requirements were harmonized across IHG destination sanctuaries.
+            Read comprehensive case studies detailing how cross-cultural traditions, ceremonial timelines, and dietary requirements were harmonized across IHG destination properties.
           </p>
         </div>
 

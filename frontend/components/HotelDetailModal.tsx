@@ -95,10 +95,10 @@ export const HotelDetailModal: React.FC<HotelDetailModalProps> = ({
           {/* Overview */}
           <div>
             <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold block mb-1">
-              Sanctuary Overview
+              Property Overview
             </span>
             <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-              {hotel.overview || 'A premier IHG destination sanctuary engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
+              {hotel.overview || 'A premier IHG destination property engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
             </p>
             {hotel.airportDistance && (
               <div className="flex items-center space-x-1.5 text-xs text-neutral-800 mt-2 font-medium">

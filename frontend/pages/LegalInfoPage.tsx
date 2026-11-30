@@ -109,7 +109,7 @@ export const LegalInfoPage: React.FC<LegalInfoPageProps> = ({
             <section className="space-y-3">
               <h3 className="font-serif text-lg font-normal text-black">1. Reservation &amp; Room Block Allocation</h3>
               <p>
-                Auspicious celebration dates are officially secured upon execution of the formal Destination Wedding Agreement and receipt of the initial advance commitment deposit. Room inventory blocks for guest entourages are held with agreed cutoff timelines, after which unconfirmed allocations return to general sanctuary availability.
+                Auspicious celebration dates are officially secured upon execution of the formal Destination Wedding Agreement and receipt of the initial advance commitment deposit. Room inventory blocks for guest entourages are held with agreed cutoff timelines, after which unconfirmed allocations return to general property availability.
               </p>
             </section>
 
@@ -170,14 +170,14 @@ export const LegalInfoPage: React.FC<LegalInfoPageProps> = ({
             <section className="space-y-3">
               <h3 className="font-serif text-lg font-normal text-black">2. Use of Information</h3>
               <p>
-                Your celebration data is utilized exclusively by assigned IHG Destination Directors and sanctuary executive chefs to check room availability, curate bespoke floorplans, verify dietary custody, and prepare formal pricing dossiers. We never sell, rent, or trade family information to third-party commercial marketing brokers.
+                Your celebration data is utilized exclusively by assigned IHG Destination Directors and property executive chefs to check room availability, curate bespoke floorplans, verify dietary custody, and prepare formal pricing dossiers. We never sell, rent, or trade family information to third-party commercial marketing brokers.
               </p>
             </section>
 
             <section className="space-y-3">
               <h3 className="font-serif text-lg font-normal text-black">3. Dignitary Confidentiality &amp; Staff NDAs</h3>
               <p>
-                For high-profile ceremonies requiring absolute privacy, we enforce strict Non-Disclosure Agreements across all sanctuary staff and contractors. Unauthorized mobile photography, guest list dissemination, or social media publishing by hotel personnel is strictly prohibited.
+                For high-profile ceremonies requiring absolute privacy, we enforce strict Non-Disclosure Agreements across all property staff and contractors. Unauthorized mobile photography, guest list dissemination, or social media publishing by hotel personnel is strictly prohibited.
               </p>
             </section>
 

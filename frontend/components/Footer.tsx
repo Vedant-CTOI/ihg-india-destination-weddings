@@ -25,12 +25,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToLegal, onNavigateToS
           <div className="ft-cols relative grid grid-cols-2 md:grid-cols-3 gap-8 pb-8 border-b border-neutral-800">
             <span className="ft-rule" aria-hidden="true" />
             <div className="ft-col" style={{ ['--i' as any]: 0 }}>
-              <div className="ft-head font-serif text-2xl tracking-widest text-white font-normal leading-none">
-                IHG
-              </div>
-              <div className="ft-head text-[10px] uppercase font-sans tracking-[0.32em] text-white font-medium mt-1 mb-3">
-                Hotels &amp; Resorts India
-              </div>
+              <img
+                src="/brand/ihg-hotels-resorts-horz.png"
+                alt="IHG Hotels & Resorts"
+                className="ft-head ft-ihg-logo h-8 sm:h-9 w-auto block mb-3 object-contain"
+              />
               <p className="ft-copy text-[11px] text-white font-light leading-relaxed">
                 Timeless Indian destination weddings across palaces, beaches, and backwaters.
               </p>
@@ -98,9 +97,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateToLegal, onNavigateToS
           {/* Family of Brands — single brand image */}
           <div className="ft-logos">
             <img
-              src="/ihg-footer-brand.png"
+              src="/ihg-footer-brand-2026.png"
               alt="IHG Hotels & Resorts"
-              className="w-full h-auto object-cover object-center block"
+              className="ft-brand-bar-img w-full h-auto object-contain object-center block"
             />
           </div>
 

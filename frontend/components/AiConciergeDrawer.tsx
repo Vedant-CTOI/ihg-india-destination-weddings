@@ -48,9 +48,9 @@ export const AiConciergeDrawer: React.FC<AiConciergeDrawerProps> = ({ isOpen, on
       } else if (q.includes('sound') || q.includes('curfew') || q.includes('sangeet') || q.includes('dj')) {
         reply = 'Outdoor music winds down at 10:00 PM per regulations, after which guests seamlessly transition to our acoustically insulated pillarless ballrooms (certified up to 98dB) until late.';
       } else if (q.includes('baraat') || q.includes('horse') || q.includes('route')) {
-        reply = 'Each sanctuary features wide ceremonial processional driveways designed for vintage cars, decorated horses, and live Dhol percussion.';
+        reply = 'Each property features wide ceremonial processional driveways designed for vintage cars, decorated horses, and live Dhol percussion.';
       } else {
-        reply = `Our on-ground Wedding Directors coordinate this directly. We can arrange a private sanctuary walkthrough with dates that suit your family.`;
+        reply = `Our on-ground Wedding Directors coordinate this directly. We can arrange a private property walkthrough with dates that suit your family.`;
       }
 
       const ritiMsg: ConciergeMessage = {

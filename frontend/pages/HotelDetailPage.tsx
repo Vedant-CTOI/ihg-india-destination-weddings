@@ -463,7 +463,7 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
       </div>
 
       {feature && (
-        <FeatureHero hotel={shown} onExpand={() => handleOpenPreview(0, [{ url: FEATURE_HERO, caption: `${hotel.name} Exterior Sanctuary`, isDraftDrawing: false }])} />
+        <FeatureHero hotel={shown} onExpand={() => handleOpenPreview(0, [{ url: FEATURE_HERO, caption: `${hotel.name} Exterior Property`, isDraftDrawing: false }])} />
       )}
       {/* Hero Banner (Grayscale Luxury) with Quick Preview trigger */}
       {!feature && (
@@ -481,7 +481,7 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
         {/* Banner Click to Preview Button */}
         <button
           type="button"
-          onClick={() => handleOpenPreview(0, [{ url: hotel.image, caption: `${hotel.name} Exterior Sanctuary`, isDraftDrawing: false }])}
+          onClick={() => handleOpenPreview(0, [{ url: hotel.image, caption: `${hotel.name} Exterior Property`, isDraftDrawing: false }])}
           className="absolute top-6 right-6 z-20 bg-black/60 hover:bg-black text-white px-3.5 py-1.5 rounded-full text-xs font-sans font-medium flex items-center space-x-1.5 backdrop-blur-xs border border-white/20 transition-all cursor-pointer shadow-sm"
         >
           <span aria-hidden="true" className="w-3.5 h-3.5 inline-block border border-current"></span>
@@ -578,58 +578,24 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
 
             {/* Form body — only rendered when open */}
             {sideFormOpen && (
-              <div className={`flex-1 overflow-y-auto ${feature ? 'hf-form p-6' : 'p-5'} font-sans text-xs`}>
+              <>
+              <div className={`resp-sheet-scroll flex-1 min-h-0 overflow-y-auto ${feature ? 'hf-form p-6' : 'p-5'} font-sans text-xs`}>
                 {/* Form Title */}
-                <div className="mb-5 pb-4 border-b border-neutral-200 space-y-1">
-                  <div className="flex items-center space-x-1.5 text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">
-                    <span aria-hidden="true" className="w-3.5 h-3.5 inline-block border border-current"></span>
+                <div className="resp-sheet-head mb-5 pb-4 border-b border-neutral-200 space-y-1.5">
+                  <div className="resp-sheet-eyebrow flex items-center space-x-2 text-[10px] uppercase tracking-[0.22em] font-semibold">
                     <span>Direct Property Reservation</span>
                   </div>
                   <h3 className="font-serif text-2xl font-normal text-black">
                     Begin the Conversation
                   </h3>
-                  <p className="text-[11px] text-neutral-500 font-light">
-                    Preliminary blueprint for <strong className="text-black font-medium">{shown.name}</strong>.
+                  <p className="resp-sheet-sub text-[12px] font-light">
+                    Preliminary blueprint for <strong className="font-medium">{shown.name}</strong>.
                   </p>
                 </div>
 
-                <form onSubmit={handleFormSubmit} className="space-y-4">
+                <form id="hotel-enquiry-form" onSubmit={handleFormSubmit} className="space-y-4">
 
-                  {/* 1. Persona */}
-                  <div>
-                    <label className="block text-[11px] uppercase tracking-wider text-neutral-500 font-semibold mb-1.5">Persona</label>
-                    <select
-                      value={formDataPersona}
-                      onChange={(e) => setFormDataPersona(e.target.value)}
-                      className="persona-select-mobile w-full border border-neutral-300 rounded-xl px-3 py-2.5 text-sm font-sans bg-white cursor-pointer hidden"
-                      aria-label="Persona"
-                    >
-                      {(['Bride or Groom', 'Family', 'Wedding Planner'] as string[]).map((o) => (
-                        <option key={o} value={o}>{o}</option>
-                      ))}
-                    </select>
-                    <div className="persona-buttons-web grid grid-cols-3 gap-1.5">
-                      {(['Bride or Groom', 'Family', 'Wedding Planner'] as string[]).map((persona) => {
-                        const isSelected = formDataPersona === persona;
-                        return (
-                          <button
-                            type="button"
-                            key={persona}
-                            onClick={() => setFormDataPersona(persona)}
-                            className={`py-2 px-1 rounded-xl border text-center transition-all cursor-pointer ${
-                              isSelected
-                                ? 'border-black bg-black text-white font-medium shadow-2xs'
-                                : 'border-neutral-200 text-neutral-700 hover:border-black bg-neutral-50'
-                            }`}
-                          >
-                            <span className="block text-[11px]">{persona}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* 2. Core fields */}
+                  {/* 1. Core fields */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="form-field-name sm:col-span-2">
                       <label className="block text-[11px] uppercase tracking-wider text-neutral-500 font-semibold mb-1">Name *</label>
@@ -803,24 +769,40 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
                     </label>
                   </div>
 
-                  {/* Submit — sticky at the bottom of the sheet on Mobile */}
-                  <div className={drawerMode ? 'resp-sheet-submit sticky bottom-0 -mx-5 px-5 pt-3 pb-4 border-t z-10' : 'pt-2'}>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full bg-black hover:bg-neutral-800 text-white py-3.5 rounded-xl font-medium tracking-wider uppercase text-xs transition-colors flex items-center justify-center space-x-2 cursor-pointer shadow-xs"
-                    >
-                      <span>{submitting ? "Submitting…" : "Submit Query"}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  {/* Desktop submit stays inside form; mobile sheet pins submit cleanly outside the scroll container */}
+                  {!drawerMode && (
+                    <div className="pt-2">
+                      <button
+                        type="submit"
+                        disabled={submitting}
+                        className="w-full bg-black hover:bg-neutral-800 text-white py-3.5 rounded-xl font-medium tracking-wider uppercase text-xs transition-colors flex items-center justify-center space-x-2 cursor-pointer shadow-xs"
+                      >
+                        <span>{submitting ? "Submitting…" : "Submit Query"}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
 
                 </form>
 
-                <div className="text-center text-[10px] text-neutral-400 mt-4 px-2">
+                <div className="resp-sheet-privacy text-center text-[10.5px] mt-4 pb-2 px-2">
                   Protected by IHG Privacy Protocol.
                 </div>
               </div>
+              {drawerMode && (
+                <div className="resp-sheet-footer shrink-0 border-t px-5 pt-3">
+                  <button
+                    type="submit"
+                    form="hotel-enquiry-form"
+                    disabled={submitting}
+                    className="w-full bg-black hover:bg-neutral-800 text-white py-3.5 rounded-full font-medium tracking-wider uppercase text-xs transition-colors flex items-center justify-center space-x-2 cursor-pointer shadow-xs"
+                  >
+                    <span>{submitting ? "Submitting…" : "Submit Query"}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+              </>
             )}
           </div>
         </div>
@@ -890,7 +872,7 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
               </div>
 
               <h2 className="font-serif text-2xl sm:text-3xl font-normal text-black leading-tight">
-                An Architectural Sanctuary of Sacred Romance
+                An Architectural Property of Sacred Romance
               </h2>
 
               <p className="text-xs sm:text-sm text-neutral-700 font-light leading-relaxed">
@@ -992,51 +974,51 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
                       {/* Key Highlights — 4 top row + 3 bottom row, centered, equidistant */}
                       <div className="grid grid-cols-4 gap-x-4 gap-y-3 text-xs font-sans">
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">Venue Size</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">Venue Size</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">Lorem ipsum sq.ft</span>
                           </div>
                         </div>
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">Seating Capacity</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">Seating Capacity</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">Cluster · Classroom · Theatre</span>
                           </div>
                         </div>
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">Floating Capacity</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">Floating Capacity</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">Lorem ipsum guests</span>
                           </div>
                         </div>
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">In-Built Stage</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">In-Built Stage</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">Lorem ipsum</span>
                           </div>
                         </div>
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">Location</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">Location</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">Indoor / Outdoor / Poolside</span>
                           </div>
                         </div>
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">Vendor Policies</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">Vendor Policies</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">In-House / Outside</span>
                           </div>
                         </div>
                         <div className="text-left flex items-start gap-1.5">
-                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-neutral-400 shrink-0 mt-1.5 inline-block"></span>
+                          <span aria-hidden="true" className="w-1.5 h-1.5 border border-[#89384A] shrink-0 mt-1.5 inline-block"></span>
                           <div>
-                            <span className="text-neutral-500 text-[10px] font-light leading-snug block">Venue Timing Slots</span>
+                            <span className="hd-spec-lbl text-[#89384A] text-[10.5px] font-semibold uppercase tracking-wider leading-snug block">Venue Timing Slots</span>
                             <span className="text-neutral-600 font-extralight text-[11px] leading-snug block">Lorem ipsum</span>
                           </div>
                         </div>
@@ -1072,13 +1054,13 @@ export const HotelDetailPage: React.FC<HotelDetailPageProps> = ({
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs font-sans shrink-0">
-                  <div className="space-y-1.5">
-                    <a href="tel:+919876543210" className="flex items-center space-x-2 text-neutral-200 hover:text-white transition-colors cursor-pointer">
-                      <span className="w-6 h-6 rounded-full border border-white/30 flex items-center justify-center text-[10px]">✆</span>
+                  <div className="space-y-2">
+                    <a href="tel:+919876543210" className="hd-contact-link flex items-center space-x-2 text-[14.5px] font-semibold text-white hover:opacity-85 transition-opacity cursor-pointer">
+                      <span className="w-6 h-6 rounded-full border border-white/40 flex items-center justify-center text-[11px]">✆</span>
                       <span>+91 98765 43210</span>
                     </a>
-                    <a href="mailto:weddings@ihg.com" className="flex items-center space-x-2 text-neutral-200 hover:text-white transition-colors cursor-pointer">
-                      <span className="w-6 h-6 rounded-full border border-white/30 flex items-center justify-center text-[10px]">✉</span>
+                    <a href="mailto:weddings@ihg.com" className="hd-contact-link flex items-center space-x-2 text-[14.5px] font-semibold text-white hover:opacity-85 transition-opacity cursor-pointer">
+                      <span className="w-6 h-6 rounded-full border border-white/40 flex items-center justify-center text-[11px]">✉</span>
                       <span>weddings@ihg.com</span>
                     </a>
                     <div className="flex items-center space-x-2 text-neutral-400">

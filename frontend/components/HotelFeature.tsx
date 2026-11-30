@@ -489,45 +489,40 @@ export const FeatureBody: React.FC<{
                 {hotel.name}
               </span>
               {!mobile && (
-                <span className="hf-bar-contact flex flex-col gap-[3px] text-[11px] leading-[1.25] whitespace-nowrap">
-                  <a href="tel:+919876543210" className="inline-flex items-center gap-1.5"><Phone strokeWidth={1.5} aria-hidden="true" className="w-3 h-3 shrink-0" /><span>+91 98765 43210</span></a>
-                  <a href="mailto:weddings@ihg.com" className="inline-flex items-center gap-1.5"><Mail strokeWidth={1.5} aria-hidden="true" className="w-3 h-3 shrink-0" /><span>weddings@ihg.com</span></a>
+                <span className="hf-bar-contact flex flex-col gap-[4px] text-[13px] font-semibold leading-[1.25] whitespace-nowrap">
+                  <a href="tel:+919876543210" className="inline-flex items-center gap-1.5 font-semibold"><Phone strokeWidth={1.75} aria-hidden="true" className="w-3.5 h-3.5 shrink-0" /><span>+91 98765 43210</span></a>
+                  <a href="mailto:weddings@ihg.com" className="inline-flex items-center gap-1.5 font-semibold"><Mail strokeWidth={1.75} aria-hidden="true" className="w-3.5 h-3.5 shrink-0" /><span>weddings@ihg.com</span></a>
                 </span>
               )}
             </div>
             {venues.map((venue, v) => {
-              const shown = current === v || hovered === v; // selected venue always shows its photo
+              const isCurrent = current === v;
+              const isHover = hovered === v;
               const ph = venuePhotos(v)[0];
+              const vName = copyFor(v).name || `Venue ${v + 1}`;
               return (
-              <button key={v} type="button" onClick={() => jump(v)} aria-label={`${copyFor(v).name || venue.name} - ${venue.capacity}`}
-                      aria-current={current === v ? 'true' : undefined}
+              <button key={v} type="button" onClick={() => jump(v)} aria-label={`${vName} - ${venue.capacity}`}
+                      aria-current={isCurrent ? 'true' : undefined}
                       onMouseEnter={() => canHover && setHovered(v)} onMouseLeave={() => setHovered((h) => (h === v ? null : h))}
-                      className="relative shrink-0 h-[96px] text-left text-[11px] uppercase tracking-[0.28em] cursor-pointer"
+                      className={`hf-jb-btn relative shrink-0 h-[104px] text-left text-[11px] uppercase tracking-[0.22em] cursor-pointer ${isCurrent ? 'is-active' : ''}`}
                       style={{
-                        width: shown ? 120 : Math.max(76, (copyFor(v).name || `Venue ${v + 1}`).length * 10 + 6), // fit longer names
-                        opacity: shown ? 1 : 0.55,
-                        transition: `width 500ms ${EASE}, opacity 500ms ${EASE}`
+                        width: 120,
+                        opacity: isCurrent || isHover ? 1 : 0.84,
+                        transition: `opacity 400ms ${EASE}`
                       }}>
-                {/* text label (centred) — slides up and away when the photo shows */}
-                <span className="hf-jb-label absolute inset-x-0 top-1/2 -translate-y-1/2 whitespace-nowrap"
-                      style={{ opacity: shown ? 0 : 1, transform: `translateY(${shown ? '-120%' : '-50%'})`, transition: `transform 500ms ${EASE}, opacity 500ms ${EASE}` }}>
-                  {copyFor(v).name || `Venue ${v + 1}`}
-                </span>
-                {/* venue photo (16:9) rises in with the shutter wipe */}
-                <span aria-hidden="true" className="hf-jb-photo absolute left-0 top-[8px] w-[120px] h-[68px] overflow-hidden pointer-events-none"
-                      style={{ clipPath: shown ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)', transition: `clip-path 500ms ${WIPE}` }}>
+                {/* All venue photos shown upfront with venue name cleanly below */}
+                <span aria-hidden="true" className="hf-jb-photo absolute left-0 top-[8px] w-[120px] h-[68px] overflow-hidden pointer-events-none block">
                   <img src={ph.url} alt="" className="w-full h-full object-cover"
-                       style={{ objectPosition: ph.pos, transform: shown ? 'scale(1)' : 'scale(1.12)', transition: `transform 900ms ${EASE}` }} />
+                       style={{ objectPosition: ph.pos, transform: isCurrent || isHover ? 'scale(1.04)' : 'scale(1)', transition: `transform 700ms ${EASE}` }} />
                   <span className="absolute inset-0 pointer-events-none"
-                        style={{ boxShadow: 'inset 0 0 0 2px #fff', opacity: current === v ? 1 : 0, transition: `opacity 500ms ${EASE}` }} />
+                        style={{ boxShadow: isCurrent ? 'inset 0 0 0 2px #89384A' : 'inset 0 0 0 1px rgba(58,48,38,0.18)', transition: `box-shadow 400ms ${EASE}` }} />
                 </span>
-                {/* small number under the photo */}
-                <span aria-hidden="true" className="hf-jb-sub absolute left-0 bottom-[4px] text-[9px] tracking-[0.28em] whitespace-nowrap"
-                      style={{ opacity: shown ? 0.8 : 0, transition: `opacity 500ms ${EASE}` }}>
-                  {copyFor(v).name || `Venue ${v + 1}`}
+                <span className="hf-jb-sub absolute left-0 right-0 bottom-[6px] text-[9.5px] font-medium tracking-[0.2em] whitespace-nowrap truncate"
+                      style={{ opacity: isCurrent ? 1 : 0.78, transition: `opacity 400ms ${EASE}, color 400ms ${EASE}` }}>
+                  {vName}
                 </span>
-                <span className="absolute left-0 right-0 bottom-[-1px] h-px origin-left transition-transform duration-700"
-                      style={{ background: SAFFRON, height: 2, transform: `scaleX(${current === v ? 1 : 0})` }} />
+                <span className="hf-jb-line absolute left-0 right-0 bottom-[-1px] h-px origin-left transition-transform duration-700"
+                      style={{ height: 2, transform: `scaleX(${isCurrent ? 1 : 0})` }} />
               </button>
               );
             })}
@@ -572,7 +567,7 @@ export const FeatureBody: React.FC<{
                   <dl data-wm="" style={{ ['--d' as any]: '360ms', borderColor: LINE }} className={`${copyFor(v).onlySupplied ? 'mt-6' : 'mt-8'} border-t grid grid-cols-2`}>
                     {(copyFor(v).onlySupplied ? HIGHLIGHTS.filter(([k]) => copyFor(v).highlights?.[k]) : HIGHLIGHTS).map(([k, fallback], h, list) => { const val = copyFor(v).highlights?.[k] || fallback; const single = copyFor(v).onlySupplied ? (list.length <= 3 || BULLETED.includes(k) || k === 'Venue Size' || k === 'Location') : false; return (
                       <div key={k} data-spec={k} className={`py-3.5 border-b ${single ? 'col-span-2' : h % 2 === 0 ? 'pr-5 border-r' : 'pl-5'}`} style={{ borderColor: LINE }}>
-                        <dt className="text-[12px] uppercase tracking-[0.22em] flex items-center gap-2" style={{ opacity: 0.65 }}>{(() => { const I = DETAIL_ICON[k]; return I ? <I {...IC} className="w-3.5 h-3.5 shrink-0" /> : null; })()}<span>{k}</span></dt>
+                        <dt className="hf-spec-dt text-[12px] uppercase tracking-[0.22em] font-semibold flex items-center gap-2">{(() => { const I = DETAIL_ICON[k]; return I ? <I {...IC} className="w-3.5 h-3.5 shrink-0" /> : null; })()}<span>{k}</span></dt>
                         <dd className="mt-1 text-[16px]">{BULLETED.includes(k)
                           ? <ul className="flex flex-wrap gap-x-4 gap-y-1">{val.split(/\s*,\s*/).filter(Boolean).map((it, b) => (
                               <li key={b} className="flex items-center gap-2"><span aria-hidden="true" className="w-1 h-1 rounded-full shrink-0" style={{ background: SAFFRON }} />{it}</li>))}</ul>
@@ -598,14 +593,14 @@ export const FeatureBody: React.FC<{
               </h4>
             </div>
             <div data-wm="" style={{ ['--d' as any]: '360ms' }} className="lg:col-span-5 flex flex-col gap-4">
-              <div className="border-t border-white/20 text-[12px] grid grid-cols-1 sm:grid-cols-3">
-                <a href="tel:+919****3210" className="flex items-center gap-2 pt-3 sm:pr-3 text-white/85 hover:text-white transition-colors whitespace-nowrap">
-                  <Phone {...IC} className="w-3.5 h-3.5 shrink-0 text-white/60" /><span>+91 98765 43210</span>
+              <div className="hf-cta-contacts border-t border-white/20 text-[13px] grid grid-cols-1 sm:grid-cols-3">
+                <a href="tel:+919876543210" className="hf-contact-link flex items-center gap-2 pt-3 sm:pr-3 text-[14.5px] font-semibold text-white hover:opacity-85 transition-opacity whitespace-nowrap">
+                  <Phone {...IC} strokeWidth={1.75} className="w-4 h-4 shrink-0" /><span>+91 98765 43210</span>
                 </a>
-                <a href="mailto:weddings@ihg.com" className="flex items-center gap-2 pt-3 sm:px-3 sm:border-l border-white/20 text-white/85 hover:text-white transition-colors whitespace-nowrap">
-                  <Mail {...IC} className="w-3.5 h-3.5 shrink-0 text-white/60" /><span>weddings@ihg.com</span>
+                <a href="mailto:weddings@ihg.com" className="hf-contact-link flex items-center gap-2 pt-3 sm:px-3 sm:border-l border-white/20 text-[14.5px] font-semibold text-white hover:opacity-85 transition-opacity whitespace-nowrap">
+                  <Mail {...IC} strokeWidth={1.75} className="w-4 h-4 shrink-0" /><span>weddings@ihg.com</span>
                 </a>
-                <div className="flex items-center gap-2 pt-3 sm:pl-3 sm:border-l border-white/20 text-white/85 whitespace-nowrap">
+                <div className="flex items-center gap-2 pt-3 sm:pl-3 sm:border-l border-white/20 text-white/85 whitespace-nowrap text-[12.5px]">
                   <Clock {...IC} className="w-3.5 h-3.5 shrink-0 text-white/60" /><span>Mon–Sat · 09:00–19:00 IST</span>
                 </div>
               </div>

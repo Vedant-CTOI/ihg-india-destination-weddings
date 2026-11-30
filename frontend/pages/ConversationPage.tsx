@@ -119,7 +119,7 @@ export const ConversationPage: React.FC<ConversationPageProps> = ({
         <div className="space-y-2">
           <div className="cv-eyebrow flex items-center space-x-2 text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">
             <span aria-hidden="true" className="cv-eyebrow-rule w-4 h-4 inline-block border border-current"></span>
-            <span>Bespoke Sanctuary Intake</span>
+            <span>Bespoke Property Intake</span>
           </div>
           <h1 className="cv-title font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-black leading-tight">
             Begin the Conversation
@@ -135,41 +135,7 @@ export const ConversationPage: React.FC<ConversationPageProps> = ({
           className="relative bg-white rounded-3xl border border-neutral-300 p-6 sm:p-12 shadow-sm font-sans text-xs min-h-[700px]"
         >
           <form onSubmit={handleSubmit} className="space-y-7">
-            {/* 1. Persona */}
-            <div>
-              <label className="cv-persona-label font-serif text-lg text-black font-normal block mb-2">Persona</label>
-              <select
-                value={formDataPersona}
-                onChange={(e) => setFormDataPersona(e.target.value)}
-                className="persona-select-mobile w-full border border-neutral-300 rounded-xl px-3 py-2.5 text-sm font-sans bg-white cursor-pointer hidden"
-                aria-label="Persona"
-              >
-                {(['Bride or Groom', 'Family', 'Wedding Planner'] as string[]).map((o) => (
-                  <option key={o} value={o}>{o}</option>
-                ))}
-              </select>
-              <div className="persona-buttons-web grid grid-cols-3 gap-2">
-                {(['Bride or Groom', 'Family', 'Wedding Planner'] as string[]).map((persona) => {
-                  const isSelected = formDataPersona === persona;
-                  return (
-                    <button
-                      type="button"
-                      key={persona}
-                      onClick={() => setFormDataPersona(persona)}
-                      className={`cv-persona py-3 px-3 rounded-xl border text-center transition-all cursor-pointer ${isSelected ? 'is-on ' : ''}${
-                        isSelected
-                          ? 'border-black bg-black text-white font-medium shadow-2xs'
-                          : 'border-neutral-200 text-neutral-700 hover:border-black bg-neutral-50'
-                      }`}
-                    >
-                      <span className="block text-xs">{persona}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 2. Core fields */}
+            {/* 1. Core fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Name — single field on its own row */}
               <div className="form-field-name sm:col-span-2">

@@ -220,12 +220,12 @@ export const AllHotelsPage: React.FC<AllHotelsPageProps> = ({
                     </button>
                   )}
                 </label>
-                <div className="filter-count shrink-0 flex items-center gap-2 text-[11px] text-neutral-500 whitespace-nowrap pl-1">
-                  <span>Showing <strong className="text-black font-medium">{filteredHotels.length}</strong> {filteredHotels.length === 1 ? 'sanctuary' : 'sanctuaries'}</span>
-                  {hasActiveFilters && (
+                {hasActiveFilters && (
+                  <div className="filter-count shrink-0 flex items-center gap-2 text-[11px] text-neutral-500 whitespace-nowrap pl-1">
+                    <span>Showing <strong className="text-black font-medium">{filteredHotels.length}</strong> {filteredHotels.length === 1 ? 'property' : 'properties'}</span>
                     <button type="button" onClick={handleClearAllFilters} className="text-[10px] text-neutral-500 hover:text-black font-medium underline uppercase tracking-wider cursor-pointer">Reset All Filters</button>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
           </div>
         </div>
@@ -252,7 +252,7 @@ export const AllHotelsPage: React.FC<AllHotelsPageProps> = ({
           <div className="text-center py-20 bg-neutral-50 rounded-2xl border border-dashed border-neutral-300 space-y-3">
             <span className="inline-block w-8 h-8 border border-neutral-400 mx-auto" />
             <h3 className="font-serif text-xl text-black font-normal">
-              No sanctuaries matched your current filters.
+              No properties matched your current filters.
             </h3>
             <p className="text-xs text-neutral-500 font-light max-w-sm mx-auto">
               Try a different occasion or clearing the search query to view available properties.
@@ -280,7 +280,7 @@ export const AllHotelsPage: React.FC<AllHotelsPageProps> = ({
                 <div className="dest-tile-veil absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-700" />
                 <div className="on-photo absolute inset-x-0 bottom-0 p-4 lg:p-5 text-white">
                   <span className="hotel-tile-loc block text-[10px] uppercase tracking-[0.28em] text-white/70 mb-1.5 truncate">
-                    <span className="tabular-nums">{String(i + 1).padStart(2, '0')}</span> · Lorem Ipsum
+                    Lorem Ipsum
                   </span>
                   <h3 className="font-serif font-normal leading-[1.05] text-[clamp(1.25rem,1.9vw,1.75rem)]">{hotel.name}</h3>
                   <p className="dest-tile-copy mt-1.5 text-[13px] font-light leading-snug text-white/85">{hotel.capacityMin}–{hotel.capacityMax} Guests · {hotel.roomsCount} Rooms</p>
@@ -385,17 +385,17 @@ export const AllHotelsPage: React.FC<AllHotelsPageProps> = ({
                   <div className="font-serif text-sm font-semibold text-black mt-1">
                     {popupHotel.priceBand}
                   </div>
-                  <span className="text-[10px] text-neutral-500">Full Sanctuary</span>
+                  <span className="text-[10px] text-neutral-500">Full Property</span>
                 </div>
               </div>
 
               {/* Overview */}
               <div>
                 <span className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold block mb-1">
-                  Sanctuary Overview
+                  Property Overview
                 </span>
                 <p className="text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-                  {popupHotel.overview || 'A premier IHG destination sanctuary engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
+                  {popupHotel.overview || 'A premier IHG destination property engineered with dedicated ceremony lawns, consecrated havan courtyards, and secluded villas for multi-generational weddings.'}
                 </p>
                 {popupHotel.airportDistance && (
                   <div className="flex items-center space-x-1.5 text-xs text-neutral-800 mt-2 font-medium">
@@ -449,7 +449,7 @@ export const AllHotelsPage: React.FC<AllHotelsPageProps> = ({
 
                 <div>
                   <span className="text-[10px] uppercase tracking-wider text-black font-bold block mb-2">
-                    Sanctuary Highlights
+                    Property Highlights
                   </span>
                   <ul className="space-y-1.5 text-xs text-neutral-700 font-light">
                     {popupHotel.keyHighlights.map((h, i) => (

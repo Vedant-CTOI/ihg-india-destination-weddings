@@ -234,7 +234,7 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
             <div>
               <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-semibold block mb-1">
-                Sanctuaries Under {genreInfo.genre}
+                Properties Under {genreInfo.genre}
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-normal text-black">
                 Choose Properties by Destination
@@ -325,7 +325,7 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({
           {filteredHotels.length === 0 ? (
             <div className="text-center py-16 bg-neutral-50 rounded-2xl border border-dashed border-neutral-300">
               <span className="inline-block w-8 h-8 border border-neutral-400 mx-auto mb-2" />
-              <p className="font-serif text-lg text-black mb-1">No sanctuaries found for this specific destination under {genreInfo.genre}.</p>
+              <p className="font-serif text-lg text-black mb-1">No properties found for this specific destination under {genreInfo.genre}.</p>
               <p className="text-xs text-neutral-500 font-light mb-4">Try selecting 'All Destinations' to view all available properties.</p>
               <button
                 onClick={() => setSelectedDestinationFilter('All Destinations')}
@@ -410,7 +410,7 @@ export const GenreDetailPage: React.FC<GenreDetailPageProps> = ({
         <div className="pt-6 border-t border-neutral-200">
           <div className="max-w-2xl mb-6">
             <span className="text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-semibold block mb-1">
-              Sanctuary Standards
+              Property Standards
             </span>
             <h2 className="font-serif text-2xl text-black font-normal">
               5-Point Ceremonial Audit for {genreInfo.genre}
