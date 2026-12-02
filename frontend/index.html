@@ -3602,6 +3602,314 @@
   html:not(.layout-mobile) body #root .landing-home #destinations .dest-band-dots button.w-6 {
     width: 26px !important;
   }
+
+  /* ═══ LOYALTY PACKAGES PAGE (.lp-page) — V7 Option 05 image-free architectural cards adapted for V6 desktop (A3 stacked wide cards + B1 Maroon IHG One Rewards band per card).
+         Go back = tag checkpoint-before-loyalty-v7-layout ═══ */
+  html:not(.layout-mobile) body:is(*) #root .lp-page:not(#_x):not(#_y) {
+    background-color: var(--p-ivory) !important;
+    color: var(--p-ink) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-hero .lp-eyebrow:not(#_x):not(#_y) {
+    color: var(--p-bronze) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.26em !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-hero .lp-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--p-bronze) !important;
+    flex: none;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-hero .lp-title:not(#_x):not(#_y) {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: clamp(2rem, 3.1vw, 2.85rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--p-maroon) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-hero .lp-lede:not(#_x):not(#_y) {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    color: var(--p-body) !important;
+    font-weight: 400 !important;
+  }
+
+  /* Stacked architectural tier card — 0px corners, white surface, 3px Bridal Maroon crown */
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card:not(#_x):not(#_y) {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(137, 56, 74, 0.22) !important;
+    border-top: 3px solid #89384A !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 14px 32px -26px rgba(58, 48, 38, 0.26) !important;
+    transition: border-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card:not(#_x):not(#_y):hover {
+    border-color: rgba(137, 56, 74, 0.42) !important;
+    box-shadow: 0 20px 44px -28px rgba(58, 48, 38, 0.34) !important;
+  }
+
+  /* Band 1: Header row */
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-head:not(#_x):not(#_y) {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    padding: 28px 32px 24px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-head-copy {
+    min-width: 0;
+    flex: 1;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-kicker {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-num:not(#_x):not(#_y) {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #89384A !important;
+    letter-spacing: 0.06em !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-kicker-rule {
+    width: 22px;
+    height: 1px;
+    background-color: #A8621E !important;
+    flex: none;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-kicker-lbl:not(#_x):not(#_y) {
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.24em !important;
+    color: #A8621E !important;
+    font-weight: 600 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-name:not(#_x):not(#_y) {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: clamp(1.75rem, 2.35vw, 2.25rem) !important;
+    line-height: 1.06 !important;
+    color: #89384A !important;
+    margin: 0 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-tagline:not(#_x):not(#_y) {
+    margin: 8px 0 0 !important;
+    font-size: 14px !important;
+    line-height: 1.48 !important;
+    color: #5B5750 !important;
+    font-weight: 400 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-hotels-box:not(#_x):not(#_y) {
+    flex: none;
+    min-width: 88px;
+    padding: 12px 18px !important;
+    background-color: #F9F7EF !important;
+    border: 1px solid rgba(137, 56, 74, 0.22) !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-hotels-num:not(#_x):not(#_y) {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    color: #3A3026 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-hotels-lbl:not(#_x):not(#_y) {
+    margin-top: 4px !important;
+    font-size: 9px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.22em !important;
+    color: #A8621E !important;
+    font-weight: 600 !important;
+  }
+
+  /* Band 2: Warm-sand Market strip */
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-market:not(#_x):not(#_y) {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    padding: 13px 32px !important;
+    border-top: 1px solid rgba(58, 48, 38, 0.1) !important;
+    background-color: #FAF8F2 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-sec-lbl:not(#_x):not(#_y) {
+    font-size: 9.5px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.24em !important;
+    color: #A8621E !important;
+    font-weight: 600 !important;
+    flex: none !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-market-sep {
+    width: 16px;
+    height: 1px;
+    background-color: rgba(168, 98, 30, 0.45) !important;
+    flex: none;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-market-val:not(#_x):not(#_y) {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    color: #3A3026 !important;
+    font-weight: 500 !important;
+  }
+
+  /* Band 3: Side-by-side Proposition Level & Hotel Level checklists */
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-inclusions:not(#_x):not(#_y) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    border-top: 1px solid rgba(58, 48, 38, 0.1) !important;
+    background-color: #FFFFFF !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-group:not(#_x):not(#_y) {
+    padding: 24px 32px 26px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-group-right:not(#_x):not(#_y) {
+    border-left: 1px solid rgba(58, 48, 38, 0.1) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-group-lbl:not(#_x):not(#_y) {
+    display: block !important;
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.24em !important;
+    color: #89384A !important;
+    font-weight: 600 !important;
+    margin-bottom: 14px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-list li:not(#_x):not(#_y) {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #3A3026 !important;
+    font-weight: 400 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-check:not(#_x):not(#_y) {
+    width: 15px !important;
+    height: 15px !important;
+    margin-top: 3px !important;
+    flex: none !important;
+    color: #89384A !important;
+  }
+
+  /* Band 4: Bridal Maroon IHG One Rewards footer per card (B1) */
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards:not(#_x):not(#_y) {
+    background-color: #89384A !important;
+    padding: 18px 32px 20px !important;
+    border-top: 1px solid rgba(137, 56, 74, 0.3) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-head:not(#_x):not(#_y) {
+    display: flex !important;
+    align-items: center !important;
+    margin-bottom: 12px !important;
+    padding-bottom: 9px !important;
+    border-bottom: 1px solid rgba(249, 247, 239, 0.2) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-badge:not(#_x):not(#_y) {
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.24em !important;
+    color: #F9F7EF !important;
+    font-weight: 600 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr) !important;
+    gap: 16px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-list li:not(#_x):not(#_y) {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    color: #F9F7EF !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-list li + li:not(#_x):not(#_y) {
+    border-left: 1px solid rgba(249, 247, 239, 0.2) !important;
+    padding-left: 16px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rw-spend:not(#_x):not(#_y) {
+    font-weight: 600 !important;
+    color: #F9F7EF !important;
+    flex: none !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rw-arrow:not(#_x):not(#_y) {
+    color: #E5DBCC !important;
+    flex: none !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rw-val:not(#_x):not(#_y) {
+    color: #F9F7EF !important;
+    font-weight: 400 !important;
+  }
+
+  /* Responsive fallback if viewed on narrow widths */
+  @media (max-width: 767px) {
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-head:not(#_x):not(#_y) {
+      padding: 20px 18px 16px !important;
+      gap: 14px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-hotels-box:not(#_x):not(#_y) {
+      min-width: 68px;
+      padding: 8px 10px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-hotels-num:not(#_x):not(#_y) {
+      font-size: 24px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-market:not(#_x):not(#_y) {
+      padding: 12px 18px !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 3px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-market-sep {
+      display: none !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-inclusions:not(#_x):not(#_y) {
+      grid-template-columns: 1fr !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-group:not(#_x):not(#_y) {
+      padding: 16px 18px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-group-right:not(#_x):not(#_y) {
+      border-left: 0 !important;
+      border-top: 1px solid rgba(58, 48, 38, 0.1) !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards:not(#_x):not(#_y) {
+      padding: 16px 18px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-list {
+      grid-template-columns: 1fr !important;
+      gap: 6px !important;
+    }
+    html:not(.layout-mobile) body:is(*) #root .lp-page .lp-card-rewards-list li + li:not(#_x):not(#_y) {
+      border-left: 0 !important;
+      padding-left: 0 !important;
+    }
+  }
 </style>
 
   </head>
