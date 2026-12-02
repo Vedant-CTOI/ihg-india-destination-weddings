@@ -164,7 +164,6 @@ export const DestinationDiscovery: React.FC<DestinationDiscoveryProps> = ({ onOp
     <div key={`${mode}-${mode === 'static' ? 0 : tick}`} aria-hidden={mode === 'out' ? true : undefined}
          className={`home-dest-inner dd-txt dd-txt-${mode} max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14`}>
       <h3 className="home-dest-name font-serif font-normal leading-[0.95] tracking-[-0.015em] text-[clamp(2.2rem,3.6vw,3.6rem)] text-white">
-        <span className="dd-ml dd-num"><span className="dd-mi">{String(i + 1).padStart(2, '0')}</span></span>
         <span className="dd-ml dd-nm"><span className="dd-mi dd-fit">{nameOf(i)}</span></span>
       </h3>
       <p className="home-dest-copy dd-copy mt-4 max-w-md text-sm font-light leading-relaxed text-white/85">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor, incididunt ut labore.</p>
@@ -297,7 +296,7 @@ export const DestinationDiscovery: React.FC<DestinationDiscoveryProps> = ({ onOp
             <div className="on-photo absolute inset-x-0 bottom-0 text-white">
              <div className="home-dest-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
                             <h3 className="home-dest-name font-serif font-normal leading-[0.95] tracking-[-0.015em] text-[clamp(2.2rem,3.6vw,3.6rem)] whitespace-nowrap text-white">
-                <span className="text-white/55 mr-3 text-[0.55em] align-middle">{String(currentIndex + 1).padStart(2, '0')}</span>{destName}
+                {destName}
               </h3>
               <p className="home-dest-copy mt-4 max-w-md text-sm font-light leading-relaxed text-white/85">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor, incididunt ut labore.</p>
               <button type="button" onClick={(e) => { e.stopPropagation(); handleOpenDetail(); }}

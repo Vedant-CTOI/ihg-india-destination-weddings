@@ -1,9 +1,107 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 
 interface LoremIpsumPageProps {
   onNavigateBack: () => void;
 }
+
+interface LoyaltyPackageTier {
+  num: string;
+  name: string;
+  hotelsCount: string;
+  tagline: string;
+  market: string;
+  propositionLevel: string[];
+  hotelLevel: string[];
+  oneRewards: { spend: string; reward: string }[];
+}
+
+const ONE_REWARDS_LADDER = [
+  { spend: '$20K+', reward: '50,000 points' },
+  { spend: '$40K+', reward: '100,000 points' },
+  { spend: '$75K+', reward: '200,000 points + Platinum status' },
+];
+
+const MOBILE_LOYALTY_TIERS: LoyaltyPackageTier[] = [
+  {
+    num: '01',
+    name: 'Essential',
+    hotelsCount: '23',
+    tagline: 'Smaller celebrations, made special',
+    market: 'Primary, secondary & tertiary cities',
+    propositionLevel: [
+      'Welcome rituals',
+      'Specialty lunch/dinner with family recipes',
+      'Signature wedding moments – any one',
+    ],
+    hotelLevel: [
+      'Venue and basic setup',
+      'Shared coordinator',
+      'F&B Tasting – 1 round',
+      'Choice of curated menus – up to 5',
+    ],
+    oneRewards: ONE_REWARDS_LADDER,
+  },
+  {
+    num: '02',
+    name: 'Signature',
+    hotelsCount: '33',
+    tagline: 'The full ceremony and celebration, done at scale',
+    market: 'Primary & secondary metros',
+    propositionLevel: [
+      'Welcome rituals',
+      'Specialty lunch/dinner with family recipes',
+      'Signature wedding moments – any two',
+    ],
+    hotelLevel: [
+      'Enhanced ceremony layouts & venue set up',
+      'Dedicated wedding specialist',
+      'F&B Tasting – 2 rounds',
+      'Choice of curated menus – up to 5',
+    ],
+    oneRewards: ONE_REWARDS_LADDER,
+  },
+  {
+    num: '03',
+    name: 'Grand Destination',
+    hotelsCount: '9',
+    tagline: 'Multi-day weddings in a destination',
+    market: 'Destination-led demand',
+    propositionLevel: [
+      'Welcome rituals',
+      'Specialty lunch/dinner with family recipes',
+      'Signature wedding moments – any two',
+    ],
+    hotelLevel: [
+      'Complimentary 2-tier wedding cake',
+      'Room drops',
+      'Bridal suites',
+      'Dedicated hospitality area',
+      'SPA Credit',
+      'Early check-in & late check-out, up to 5 rooms',
+      'Choice of curated menus – up to 5',
+    ],
+    oneRewards: ONE_REWARDS_LADDER,
+  },
+  {
+    num: '04',
+    name: 'Bespoke',
+    hotelsCount: '2',
+    tagline: 'Once-in-a-lifetime, crafted without limits',
+    market: 'Exclusive, inspiration-led',
+    propositionLevel: [
+      'Welcome rituals',
+      'Specialty lunch/dinner with family recipes',
+      'Signature wedding moments – any two',
+    ],
+    hotelLevel: [
+      'Dedicated hospitality suite',
+      'Personalised amenities for bride/groom',
+      'Choice of curated menus – up to 5',
+    ],
+    oneRewards: ONE_REWARDS_LADDER,
+  },
+];
 
 export const LoremIpsumPage: React.FC<LoremIpsumPageProps> = ({ onNavigateBack }) => {
   return (
@@ -15,7 +113,8 @@ export const LoremIpsumPage: React.FC<LoremIpsumPageProps> = ({ onNavigateBack }
           <div className="flex items-center space-x-2 text-neutral-500">
             <button onClick={onNavigateBack} className="hover:text-black cursor-pointer">Home</button>
             <span>/</span>
-            <span className="text-black font-medium">Lorem Ipsum</span>
+            <span className="lp-crumb-desktop text-black font-medium">Lorem Ipsum</span>
+            <span className="lp-crumb-mobile hidden text-black font-medium">Wedding Packages</span>
           </div>
 
           <button
@@ -28,8 +127,8 @@ export const LoremIpsumPage: React.FC<LoremIpsumPageProps> = ({ onNavigateBack }
         </div>
       </div>
 
-      {/* Page hero */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      {/* DESKTOP VIEW (>= 1024px) — 100% untouched from V6 */}
+      <div className="lp-desktop-view max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <span data-wm="" className="lp-eyebrow text-[10px] uppercase tracking-[0.25em] text-neutral-400 font-semibold block mb-1.5">
           Lorem Ipsum
         </span>
@@ -70,6 +169,92 @@ export const LoremIpsumPage: React.FC<LoremIpsumPageProps> = ({ onNavigateBack }
                 </p>
               </div>
             </div>
+          ))}
+        </div>
+      </div>
+
+      {/* MOBILE VIEW (<= 1023px) — Clean image-free editorial cards in Option 05 palette with complete PPTX package data */}
+      <div className="lp-mobile-view hidden max-w-4xl mx-auto px-4 py-8">
+        <div className="lp-mob-hero mb-7">
+          <span className="lp-eyebrow text-[10px] uppercase tracking-[0.25em] font-semibold block mb-2">
+            Wedding packages &amp; inclusions
+          </span>
+          <h1 className="lp-title font-serif font-normal mb-3">
+            A four-tier package designed to grow value across occasions
+          </h1>
+          <p className="lp-lede font-light leading-relaxed">
+            Each tier plays a distinct role, with proposition benefits, hotel inclusions and One Rewards value increasing with wedding complexity and spend
+          </p>
+        </div>
+
+        <div className="lp-mob-cards space-y-6">
+          {MOBILE_LOYALTY_TIERS.map((tier) => (
+            <article key={tier.num} className="lp-mob-card">
+              {/* Card Header: tier number + name + tagline + hotel count block */}
+              <div className="lp-mob-head">
+                <div className="lp-mob-head-copy">
+                  <div className="lp-mob-tier-kicker">
+                    <span className="lp-mob-num">{tier.num}</span>
+                    <span className="lp-mob-kicker-rule" aria-hidden="true" />
+                    <span className="lp-mob-kicker-lbl">Loyalty Package</span>
+                  </div>
+                  <h2 className="lp-mob-name font-serif font-normal">{tier.name}</h2>
+                  <p className="lp-mob-tagline">{tier.tagline}</p>
+                </div>
+                <div className="lp-mob-hotels-box">
+                  <span className="lp-mob-hotels-num font-serif">{tier.hotelsCount}</span>
+                  <span className="lp-mob-hotels-lbl">Hotels</span>
+                </div>
+              </div>
+
+              {/* Market strip */}
+              <div className="lp-mob-market">
+                <span className="lp-mob-sec-lbl">Market</span>
+                <span className="lp-mob-market-val">{tier.market}</span>
+              </div>
+
+              {/* Proposition Level checklist */}
+              <div className="lp-mob-group">
+                <span className="lp-mob-group-lbl">Proposition Level</span>
+                <ul className="lp-mob-list">
+                  {tier.propositionLevel.map((item) => (
+                    <li key={item}>
+                      <Check strokeWidth={2.2} aria-hidden="true" className="lp-mob-check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Hotel Level checklist */}
+              <div className="lp-mob-group">
+                <span className="lp-mob-group-lbl">Hotel Level</span>
+                <ul className="lp-mob-list">
+                  {tier.hotelLevel.map((item) => (
+                    <li key={item}>
+                      <Check strokeWidth={2.2} aria-hidden="true" className="lp-mob-check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* IHG One Rewards band */}
+              <div className="lp-mob-rewards">
+                <div className="lp-mob-rewards-head">
+                  <span className="lp-mob-rewards-badge">IHG One Rewards</span>
+                </div>
+                <ul className="lp-mob-rewards-list">
+                  {tier.oneRewards.map((row) => (
+                    <li key={row.spend}>
+                      <span className="lp-mob-rw-spend">{row.spend}</span>
+                      <span className="lp-mob-rw-arrow" aria-hidden="true">→</span>
+                      <span className="lp-mob-rw-val">{row.reward}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </div>

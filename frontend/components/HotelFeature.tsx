@@ -391,20 +391,67 @@ export const FeatureBody: React.FC<{
   const [hovered, setHovered] = useState<number | null>(null);
   const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const jumpRef = useRef<HTMLDivElement | null>(null);
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const mobile = useMobileLayout();
 
-  // underline the venue currently in view
+  // Track the venue currently in view while scrolling (passive rAF-throttled scroll-spy)
   useEffect(() => {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) setCurrent(Number((e.target as HTMLElement).dataset.v));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('[data-v]').forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let raf = 0;
+    const syncActiveVenue = () => {
+      raf = 0;
+      const barBottom = jumpRef.current?.getBoundingClientRect().bottom || 140;
+      const focusY = barBottom + Math.min(180, window.innerHeight * 0.24);
+      let activeIdx = 0;
+      for (let idx = 0; idx < venues.length; idx++) {
+        const el = document.getElementById(`venue-anchor-${idx}`);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= focusY) {
+          activeIdx = idx;
+        }
+      }
+      // Ensure last venue highlights cleanly when scrolled to bottom of page
+      if (venues.length > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        activeIdx = venues.length - 1;
+      }
+      setCurrent((prev) => (prev === activeIdx ? prev : activeIdx));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(syncActiveVenue);
+    };
+    syncActiveVenue();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, [venues.length]);
 
+  // Smoothly glide the horizontal sticky venue carousel to keep the active venue in view
+  useEffect(() => {
+    const strip = stripRef.current;
+    const btn = btnRefs.current[current];
+    if (!strip || !btn) return;
+    const maxScroll = strip.scrollWidth - strip.clientWidth;
+    if (maxScroll <= 1) return;
+    let targetLeft = 0;
+    if (current > 0) {
+      const stripRect = strip.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      targetLeft =
+        strip.scrollLeft +
+        (btnRect.left - stripRect.left) -
+        (stripRect.width - btnRect.width) / 2;
+      targetLeft = Math.max(0, Math.min(targetLeft, maxScroll));
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.scrollTo({ left: targetLeft, behavior: reduced ? 'auto' : 'smooth' });
+  }, [current]);
+
   const jump = (v: number) => {
+    setCurrent(v);
     const el = document.getElementById(`venue-anchor-${v}`);
     if (!el) return;
     const off = (jumpRef.current?.getBoundingClientRect().bottom || 64) + 12;
@@ -481,7 +528,7 @@ export const FeatureBody: React.FC<{
 
         {/* jump bar — venue numbers on a hairline; current one underlined */}
         <div ref={jumpRef} className="hf-jumpbar sticky top-[146px] z-20" style={{ backgroundColor: 'rgba(253,244,231,.97)' }}>
-          <div className={`${W} relative border-y flex items-start justify-center gap-7 overflow-x-auto overflow-y-hidden no-scrollbar`} style={{ borderColor: 'rgba(58,6,24,.2)' }}>
+          <div ref={stripRef} className={`${W} relative border-y flex items-start justify-center gap-7 overflow-x-auto overflow-y-hidden no-scrollbar`} style={{ borderColor: 'rgba(58,6,24,.2)' }}>
             {/* hotel name — pinned left inside the same band (context while scrolling); venue buttons unchanged.
                 Web: phone + email under the name (go back = tag checkpoint-before-cta-footer-contrast) */}
             <div className="hf-bar-hotel absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 flex flex-col gap-[6px]">
@@ -501,7 +548,7 @@ export const FeatureBody: React.FC<{
               const ph = venuePhotos(v)[0];
               const vName = copyFor(v).name || `Venue ${v + 1}`;
               return (
-              <button key={v} type="button" onClick={() => jump(v)} aria-label={`${vName} - ${venue.capacity}`}
+              <button key={v} ref={(el) => { btnRefs.current[v] = el; }} type="button" onClick={() => jump(v)} aria-label={`${vName} - ${venue.capacity}`}
                       aria-current={isCurrent ? 'true' : undefined}
                       onMouseEnter={() => canHover && setHovered(v)} onMouseLeave={() => setHovered((h) => (h === v ? null : h))}
                       className={`hf-jb-btn relative shrink-0 h-[104px] text-left text-[11px] uppercase tracking-[0.22em] cursor-pointer ${isCurrent ? 'is-active' : ''}`}

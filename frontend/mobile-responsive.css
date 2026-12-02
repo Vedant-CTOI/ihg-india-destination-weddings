@@ -509,34 +509,33 @@ html:not(.layout-mobile) body:is(*) #root footer img.ft-brand-bar-img:not(#_x):n
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .dest-band-media {
     aspect-ratio: auto !important;
-    height: clamp(380px, 102vw, 480px) !important;
-    min-height: 360px !important;
+    height: clamp(490px, 128vw, 600px) !important;
+    min-height: 480px !important;
   }
-  /* Retain V6 signature vertical translucent-sand strip on the photo (inset from left edge like web V6) */
+  /* Horizontal bottom warm sand band (~45%) melting smoothly from upper clear destination photo (~55%), left-aligned */
   html:not(.layout-mobile) body #root .landing-home #destinations .dd-stage {
-    --dd-px: clamp(14px, 4.2vw, 44px);
-    --dd-pw: clamp(206px, 56vw, 310px);
+    --dd-px: 0px;
+    --dd-pw: 100%;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-card .on-photo.dd-panel {
-    top: 0 !important;
+    top: auto !important;
     bottom: 0 !important;
-    left: var(--dd-px) !important;
-    right: auto !important;
-    width: var(--dd-pw) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
     min-width: 0 !important;
     display: grid !important;
     align-items: end !important;
     overflow: hidden !important;
-    background: linear-gradient(160deg,
-      rgba(229, 219, 204, 0.42) 0%,
-      rgba(228, 217, 201, 0.58) 16%,
-      rgba(225, 213, 196, 0.78) 30%,
-      rgba(222, 209, 192, 0.93) 40%,
-      rgba(220, 206, 188, 0.98) 48%,
-      rgba(214, 199, 179, 1) 64%,
+    background: linear-gradient(174deg,
+      rgba(229, 219, 204, 0) 0%,
+      rgba(229, 219, 204, 0.45) 14%,
+      rgba(225, 213, 196, 0.85) 28%,
+      rgba(222, 209, 192, 0.96) 42%,
+      rgba(214, 199, 179, 1) 66%,
       rgba(212, 197, 176, 1) 100%) !important;
-    -webkit-backdrop-filter: blur(6px) !important;
-    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .dd-panel > .dd-txt {
     grid-area: 1 / 1 !important;
@@ -546,28 +545,26 @@ html:not(.layout-mobile) body:is(*) #root footer img.ft-brand-bar-img:not(#_x):n
     box-sizing: border-box !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-inner {
-    padding: 0 clamp(14px, 4vw, 28px) clamp(44px, 11vw, 56px) clamp(16px, 4.5vw, 32px) !important;
+    padding: 48px 20px 54px 20px !important;
+    text-align: left !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-name {
-    font-size: clamp(1.5rem, 6.2vw, 2.35rem) !important;
-    line-height: 0.96 !important;
-  }
-  html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-name > span.dd-num {
-    margin: 0 0 4px !important;
+    font-size: clamp(1.95rem, 7.6vw, 2.7rem) !important;
+    line-height: 0.98 !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-card .home-dest-copy {
-    font-size: clamp(11px, 2.95vw, 12.5px) !important;
-    line-height: 1.48 !important;
-    max-width: none !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    max-width: 44ch !important;
     margin-top: 8px !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .home-dest-card .home-dest-cta {
-    margin-top: 14px !important;
-    font-size: clamp(8.5px, 2.35vw, 10px) !important;
-    letter-spacing: 0.1em !important;
-    padding-bottom: 4px !important;
-    min-height: 28px !important;
-    gap: 6px !important;
+    margin-top: 16px !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.16em !important;
+    padding-bottom: 5px !important;
+    min-height: 32px !important;
+    gap: 8px !important;
     max-width: 100% !important;
   }
   /* Hide prev/next arrows on mobile & tablet — swipe gesture + bottom dots carry navigation */
@@ -576,7 +573,7 @@ html:not(.layout-mobile) body:is(*) #root footer img.ft-brand-bar-img:not(#_x):n
     display: none !important;
   }
   html:not(.layout-mobile) body #root .landing-home #destinations .dest-band-dots {
-    bottom: 14px !important;
+    bottom: 18px !important;
     gap: 8px !important;
   }
 
@@ -1146,27 +1143,222 @@ html:not(.layout-mobile) body:is(*) #root footer img.ft-brand-bar-img:not(#_x):n
     display: none !important;
   }
 
-  /* ── 2F. LOYALTY PACKAGES PAGE (.lp-page) ── */
-  html:not(.layout-mobile) body #root .lp-page > div.max-w-4xl {
-    padding-top: 32px !important;
-    padding-bottom: 24px !important;
+  /* ── 2F. LOYALTY PACKAGES PAGE (.lp-page — Mobile-only clean image-free Option 05 editorial cards; desktop >=1024px untouched) ── */
+  html:not(.layout-mobile) body #root .lp-page .lp-desktop-view,
+  html:not(.layout-mobile) body #root .lp-page .lp-crumb-desktop {
+    display: none !important;
   }
-  html:not(.layout-mobile) body #root .lp-page .lp-tier {
+  html:not(.layout-mobile) body #root .lp-page .lp-crumb-mobile {
+    display: inline !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mobile-view {
+    display: block !important;
+    padding: 32px 16px 24px !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-hero .lp-title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem) !important;
+    line-height: 1.08 !important;
+    color: var(--p-maroon) !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-hero .lp-lede {
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: var(--p-body) !important;
+  }
+  /* Simple, crisp angular Option 05 editorial card (no images, no rounded bubble corners) */
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(137, 56, 74, 0.22) !important;
+    border-top: 3px solid #89384A !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 28px -22px rgba(58, 48, 38, 0.26) !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-head {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    padding: 20px 18px 16px !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-head-copy {
+    min-width: 0;
+    flex: 1;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-tier-kicker {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 6px !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-num {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #89384A !important;
+    letter-spacing: 0.06em !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-kicker-rule {
+    width: 18px;
+    height: 1px;
+    background-color: #A8621E !important;
+    flex: none;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-kicker-lbl {
+    font-size: 9.5px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.22em !important;
+    color: #A8621E !important;
+    font-weight: 600 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-name {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: clamp(1.55rem, 6.4vw, 1.95rem) !important;
+    line-height: 1.05 !important;
+    color: #89384A !important;
+    margin: 0 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-tagline {
+    margin-top: 6px !important;
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color: #5B5750 !important;
+    font-weight: 400 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-hotels-box {
+    flex: none;
+    min-width: 66px;
+    padding: 8px 10px !important;
+    background-color: #F9F7EF !important;
+    border: 1px solid rgba(137, 56, 74, 0.2) !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+    display: flex !important;
     flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
-  html:not(.layout-mobile) body #root .lp-page .lp-tier-media {
-    width: 100% !important;
-    border-right: 0 !important;
-    border-bottom: 1px solid rgba(137, 56, 74, 0.16) !important;
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-hotels-num {
+    font-family: "Arpona", "Bodoni Moda", serif !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #3A3026 !important;
   }
-  html:not(.layout-mobile) body #root .lp-page .lp-tier-media .lp-tier-num {
-    left: 18px !important;
-    bottom: 14px !important;
-    font-size: 38px !important;
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-hotels-lbl {
+    margin-top: 3px !important;
+    font-size: 8.5px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important;
+    color: #A8621E !important;
+    font-weight: 600 !important;
   }
-  html:not(.layout-mobile) body #root .lp-page .lp-tier > div:last-child {
-    width: 100% !important;
-    padding: 20px !important;
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-market {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 12px 18px !important;
+    border-top: 1px solid rgba(58, 48, 38, 0.1) !important;
+    background-color: #FAF8F2 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-sec-lbl {
+    font-size: 9px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.24em !important;
+    color: #A8621E !important;
+    font-weight: 600 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-market-val {
+    font-size: 13.5px !important;
+    line-height: 1.35 !important;
+    color: #3A3026 !important;
+    font-weight: 500 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-group {
+    padding: 15px 18px !important;
+    border-top: 1px solid rgba(58, 48, 38, 0.1) !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-group-lbl {
+    display: block !important;
+    font-size: 9.5px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.22em !important;
+    color: #89384A !important;
+    font-weight: 600 !important;
+    margin-bottom: 10px !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-list li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 9px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    color: #3A3026 !important;
+  }
+  html:not(.layout-mobile) body #root .lp-page .lp-mob-check {
+    width: 14px !important;
+    height: 14px !important;
+    margin-top: 3px !important;
+    flex: none !important;
+    color: #89384A !important;
+  }
+  /* IHG One Rewards inset band in signature Bridal Maroon + Ivory */
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rewards:not(#_x):not(#_y) {
+    background-color: #89384A !important;
+    padding: 16px 18px !important;
+    border-top: 1px solid rgba(137, 56, 74, 0.3) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rewards-head:not(#_x):not(#_y) {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid rgba(249, 247, 239, 0.2) !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rewards-badge:not(#_x):not(#_y) {
+    font-size: 10px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.24em !important;
+    color: #F9F7EF !important;
+    font-weight: 600 !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rewards-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rewards-list li {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    color: #F9F7EF !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rw-spend:not(#_x):not(#_y) {
+    font-weight: 600 !important;
+    color: #F9F7EF !important;
+    min-width: 48px !important;
+    flex: none !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rw-arrow:not(#_x):not(#_y) {
+    color: #E5DBCC !important;
+    flex: none !important;
+  }
+  html:not(.layout-mobile) body:is(*) #root .lp-page .lp-mob-rw-val:not(#_x):not(#_y) {
+    color: #F9F7EF !important;
+    font-weight: 400 !important;
   }
 
   /* ── 2G. REAL WEDDINGS ARCHIVE (.rw-page — FIXES 449px OVERFLOW!) ── */

@@ -290,7 +290,6 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
                 <div data-wm="" className="flex items-center gap-3 text-[11px] uppercase tracking-[0.32em] text-neutral-600">
                   <span className="block w-8 h-px bg-black/40" /><span>Featured Destinations</span>
                 </div>
-                <span data-wm="" className="text-[11px] uppercase tracking-[0.28em] text-neutral-400 tabular-nums">03 / {String(HOTELS_DATA.length).padStart(2, '0')}</span>
               </div>
               <div className="dest-featured-row flex gap-3 h-[min(72vh,620px)]" onMouseLeave={() => setHoverF(null)}>
                 {featured.map((hotel, k) => {
@@ -351,7 +350,6 @@ export const GenreListingPage: React.FC<GenreListingPageProps> = ({
                 <div data-wm="" className="flex items-center gap-3 text-[11px] uppercase tracking-[0.32em] text-neutral-600">
                   <span className="block w-8 h-px bg-black/40" /><span>{hasActiveFilters ? 'Matching Destinations' : 'More Destinations'}</span>
                 </div>
-                <span data-wm="" className="text-[11px] uppercase tracking-[0.28em] text-neutral-400 tabular-nums">{String(gridDests.length).padStart(2, '0')}</span>
               </div>
               <div className="dest-grid grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
                 {visibleGrid.map((hotel, i) => {
